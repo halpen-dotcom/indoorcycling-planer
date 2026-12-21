@@ -1517,14 +1517,14 @@
       spotifyApiFetch('/me').then(function(meRes){
         if(!meRes.ok || !meRes.json || !meRes.json.id){ toast('Konnte Spotify-Konto nicht lesen.'); closeModal(); return; }
         var userId = meRes.json.id;
-        return spotifyApiFetch('/users/' + encodeURIComponent(userId) + '/playlists', {
+        return spotifyApiFetch('/me/playlists', {
           method: 'POST',
           body: JSON.stringify({ name: lesson.name || 'Indoorcycling Lektion', description: 'Erstellt mit dem Indoorcycling Planer', 'public': false })
         }).then(function(plRes){
           if(!plRes.ok || !plRes.json || !plRes.json.id){ toast('Playlist konnte nicht erstellt werden.'); closeModal(); return; }
           var playlistId = plRes.json.id;
           var playlistUrl = plRes.json.external_urls && plRes.json.external_urls.spotify;
-          return spotifyApiFetch('/playlists/' + playlistId + '/tracks', {
+          return spotifyApiFetch('/playlists/' + playlistId + '/items', {
             method: 'POST',
             body: JSON.stringify({ uris: uris })
           }).then(function(){
