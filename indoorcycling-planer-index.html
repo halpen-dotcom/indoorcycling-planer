@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indoorcycling Planer</title>
+<meta name="theme-color" content="#12161a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Indoorcycling">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkluZG9vcmN5Y2xpbmcgUGxhbmVyIiwgInNob3J0X25hbWUiOiAiSW5kb29yY3ljbGluZyIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjMTIxNjFhIiwgInRoZW1lX2NvbG9yIjogIiMxMjE2MWEiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFnQUFBQUlBQ0FZQUFBRDBlTlQ2QUFBU1NrbEVRVlI0bk8zY3ZiSWJ4OVdHMFNaTENWTUZDdVRBcmxLazYzS3F5M0hxNjNLa0tqdjRGRGh3eWxCZndJSUVIZ0k0K09ucDN0M3ZXcW5MUmFBSHhINW1ENmdQalpMKzh0ZWZmcC85R2dCNitMLy8vUHBoOW12Z1d5N0tKQVk4d0JjQ1lRNkhQb0JoRC9BWVVYQThCM3dBQXgrZ0wwSFFud1B0d01BSEdFc1F2TTRCUHNuUUI2aEJERHpIb1QzQTBBZW9UUXpjejBHOXc5QUhXSk1ZdU0zaFhHSHdBK3hCQ0Z6bVVNNFkrZ0I3RXdOL2NoRE40QWRJSXdUQ0E4RGdCOGlXSEFLUmI5emdCK0JjWWdoRXZXR0RINEJia2tJZzRvMGEvQUE4SWlFRVBzNStBVWN6L0FGNFZNTHMyTFp3RWk0ZUFNZmJkUnV3M1pzeStBRTR3bTRoc05VakFNTWZnS1BzTm1PMnFKbmRMZ29BdGUyd0RWaCtBMkQ0QXpEYURyTm42UURZNFFJQXNLYlZaOUNTSzR6VkR4MkF2YXo0U0dDNURZRGhEMEExSzg2bXBRSmd4UU1HSU1OcU0ycUpsY1ZxaHdwQXRoVWVDWlRmQUJqK0FLeG1oZGxWT2dCV09FQUF1S1Q2RENzYkFOVVBEZ0RlVTNtV2xReUF5Z2NHQUkrb090UEtCVURWZ3dLQVoxV2NiYVVDb09JQkFVQVAxV1pjbVFDb2RqQUEwRnVsV1ZjaUFDb2RDQUFjcWNyTW14NEFWUTRDQUVhcE1QdW1Ca0NGQXdDQUdXYlB3R2tCTVB1TkE4QnNNMmZobEFBdy9BSGdpMWt6Y1hnQUdQNEE4TFVaczNGb0FCaitBSERaNkJrNUxBQU1md0M0YmVTc0hCSUFoajhBM0dmVXpKeiszd0VBQU1ZN1BBRGMvUVBBWTBiTXprTUR3UEFIZ09jY1BVTVBDd0RESHdCZWMrUXM5UnNBQUFoMFNBQzQrd2VBUG82YXFkMER3UEFIZ0w2T21LMWRBOER3QjRCajlKNnhmZ01BQUlHNkJZQzdmd0E0VnM5WjJ5VUFESDhBR0tQWHpQVUlBQUFDdlJ3QTd2NEJZS3dlczljR0FBQUN2UlFBN3Y0QllJNVhaL0RUQVdENEE4QmNyOHhpandBQUlOQlRBZUR1SHdCcWVIWW0yd0FBUUtDSEE4RGRQd0RVOHN4c3RnRUFnRUFQQllDN2Z3Q282ZEVaYlFNQUFJSHVEZ0IzL3dCUTJ5T3oyZ1lBQUFMZEZRRHUvZ0ZnRGZmT2JCc0FBQWdrQUFBZzBMc0JZUDBQQUd1NVozYmJBQUJBb0pzQjRPNGZBTmIwM2d5M0FRQ0FRQUlBQUFKZERRRHJmd0JZMjYxWmJnTUFBSUVFQUFBRXVoZ0ExdjhBc0lkck05MEdBQUFDQ1FBQUNQUk5BRmovQThCZUxzMTJHd0FBQ0NRQUFDQ1FBQUNBUUY4RmdPZi9BTENudHpQZUJnQUFBZ2tBQUFna0FBQWcwQjhCNFBrL0FPenRmTmJiQUFCQUlBRUFBSUVFQUFBRUVnQUFFT2hqYTM0QUNBQXBUalBmQmdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNEUUIvOE5BQURJWXdNQUFJRUVBQUFFRWdBQUVFZ0FBRUFnQVFBQWdRUUFBQVFTQUFBUVNBQUFRQ0FCQUFDQkJBQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFQUFBRUVnQUFFRWdBQUVBZ0FRQUFnUVFBQUFRU0FBQVFTQUFBUUNBQkFBQ0JCQUFBQkJJQUFCQklBQUJBSUFFQUFJRyttLzBDb0lwLy9lUEhxLy9iejcvOE52Q1ZBQnp2dzEvKyt0UHZzMThFekhKcjZGOGpCb0FkZUFSQXJHZUcveXYvUDRCS0JBQ1JYaDNpSWdCWW5RQWdUcS9oTFFLQWxRa0FvdlFlMmlJQVdKVUFJTVpSdzFvRUFDc1NBRVE0ZWtpTEFHQTFBZ0FBQWdrQUFBZ2tBTmplcVBXOHh3REFTZ1FBQUFRU0FBQVFTQUFBUUNBQndOWkdQNWYzT3dCZ0ZRSUFBQUlKQUxibGJoemdPZ0VBQUlFRUFBQUVFZ0JzeWZvZjREWUJBSjJKRDJBRkFnQUFBZ2tBdHVNT0hPQjlBZ0FBQWdrQXR1THVIK0ErQWdBT0lFU0E2Z1FBQUFRU0FHekRYVGZBL1FRQUFBUVNBQUFRU0FDd2hZcnIvNHF2Q2VCRUFBQkFJQUVBQUlFRUFNdXphZ2Q0bkFBQWdFQUNnS1c1K3dkNGpnQ0FBd2tVb0NvQkFBQ0JCQURMY25jTjhEd0JBQUNCUG43Ky9IbjJhd0FBQnZyOCtiTU5BR3RhYWYyLzBtc0ZjZ2dBQUFna0FGaU9PMnFBMXdrQUFBZ2tBQUFna0FCZ0tkYi9BSDBJQUJoQXVBRFZmR3p0eTc4SEJBRDJkNXI1TmdBc3cxMDBRRDhDQUFBQ2ZUZjdCUURydXJXVitmbVgzd2ErRXVCUkg3Ny80Y2ZmVzJ2dDA2ZFBzMThMWExYTCtuK0hvZmpNdGRqaGZjTXV2dmtOZ0I4Q0F1OTVOc1IyQ1RoWTNmbXM5eHNBeWpNOGFuajFPcmlPVUlzQUFON1ZhM2lMQUtoREFBQTM5UjdhSWdCcStDb0EvQTZBYW5ZYkZxdTluNk5lNzJybkFEdDRPK050QUlDTGpoN1NJZ0RtRWdBQUVFZ0FVSlk3UklEamZCTUFmZ2RBSXYraG1xK05paStSQjJOY211MDJBSlEwY2pBWS9uT0pBSmhEQU1CZzFRZGU5ZGNIOUhFeEFEd0dBRVlTSFhDY2F6UGRCb0J5clA4emlRQVlTd0FBWllnQUdPZHFBSGdNUUJyYkFBTVlkbk5ybHRzQVVFcksrdCtndmM3WndCZ0NBQ2hIQk1EeGJnYUF4d0NNbEhMM0R6RENlelBjQmdCb3JkVzc2NjcyZW1BMzd3YUFMUUJKYkFacUVRSHduSHRtdHcwQUpWai9jNDBJZ0dNSUFKakVZQU5tdWlzQVBBYUF2VldQa2VxdkR5cTVkMmJiQURDZDlULzNFQUhRMTkwQllBc0F6Q1lDNExaSFpyVU5BREh1dmZ1M0pRQVNQQlFBdGdEMGxuNUhWK0g5VjNnTmoxanQ5Y0lvajg1b0d3QmdPU0lBWHZkd0FOZ0MwSXNmLy9FS0VRQi9lbVkyMndBQVFLQ25Bc0FXZ04ybGJBeFd2NHRlL2ZWREQ4L09aQnNBcHJEKy81TWg5aHJuQjg5NU9nQnNBUUJncmxkbThVc2JBQkVBVkdBTFFLSlhaN0JIQUF4bi9WL0Ria056dC9jRFIzczVBR3dCMkpWNFdJOElJRVdQMldzRHdGRHUvZ0ZxNkJJQXRnRHdHbmV1L1RoTGR0ZHI1bmJiQUlnQVdNZnVRM0wzOTBldW5yUFdJd0NHc2Y1bkpCRUF0M1VOQUZzQUFEaEc3eG5iZlFNZ0F0aUpUY0xhYkFIWXhSR3o5WkJIQUNLQXQ2ei8zemZxakVZUHhkblhRd1N3dXFObXF0OEFBSWViSFFIQXR3NExBRnNBWmpCb2FxbHlQV3dCV05XUnMvVFFEWUFJb0RWZnZud3hPd1o4RGxuTjBUUDA4RWNBSW9EVnpSNWNQYzBlZ3JQUGN2YjdoM3VObUoxK0E4Q2gvUGdQb0tZaEFXQUxBUGZaNlE3MVdwRE5EcldkenBnOWpacVp3ellBSWdBNEVRRncyY2haK2Qyd1A2bDllV09mUG4wYStVZVdkZXNMYVBhWFl5L1cvN1ZVRzNvLy8vTGIxTmYwcjMvODZITXpVTUozM3F0RzN5Z1BEWURXc2lQZzNpKzdhbC9Vc0N0LzEybzR2dzZwTVRCalN6N2xSNENKandOODBhd3Q5VXZwV2ZlZWwzUGxyY1R2eWxremNkcS9Ba2lLZ01RUDlFaTdEWkcwejh0dTE0L1hKZjBkbURrTHAvNHp3SVFJU1BvZ1UxZjF6NkVJNEszcW45a2Vacy9BNmY4ZGdOa0hjS1NFRC9Cc0JnZnNhK2Z2MEFxemIzb0F0RmJqSUhyYitZTUx0endiWldLT1MzYjhMcTB5ODBvRVFHdDFEcVNISFQrd0dGQWpPR011MmVrN3RkS3NLeE1BcmRVNkdPcmJlVmowL01KYjdjdHo1K3RLdG1venJsUUF0RmJ2Z0FEZ1ZSVm5XN2tBYUszbVFkMXJ0YnN0NktuWDNic3RBRyt0L04xYWRhYVZESURXNmg0WU5SZ1ErM09OMlVIbFdWWTJBRnFyZlhCa1dtMG9yWHpYQkt1clBzTktCMEJyOVE4UU9NNXF3UVVuSzh5dThnSFEycGVEWE9Fd29hZlY3dDZQR3RZaWdKV3NOSytXQ0lDVFZRNFY2RXNFc0lMVlp0UlNBZERhZWdjTXM2eTJRWUNWclRpYmxndUExbXF2V055cEhNOFpaM0xkczFXOS9wWG4wWHVXRElDVFZRK2R0Vlg5SXBwcDFKazRleXBaZlFZdEhRQ3RyWDhCNEJacmZLaHBoOW16ZkFDMFZtOEY0eTdsT003MlBqdUhnODlBbmtyWHZOcThlY1VXQVhCUzZhSlUrc0R1d3BseTRyT1FvOUsxcmpSamV0Z3FBRnFyVldlVlByaXJjNVoxemJvMlBoUDdxM0tOSzgyVm5yWUxnSk1xRjZ6S0IzaGxGYyt3NG10SzVEcnNxOEsxclRKSGpySnRBSnhVdUhnVlBzaXJjbmFQUDgvZitmbi9KVDRqKzZsd1RTdk1qcU50SHdDdDFhaTRDaC9vMVRnejd1V3pzby9aMTdMQ3ZCamx1OWt2WUtUVFJmMzA2ZE9VUC8vOGc1MTJsM2F2MlgvNWVVeWw2K1h2MTdvcWZJNVNodjY1cUFBNG1SMENyZFg0d01PdS9QM2lYb21EL3lUaUVjQTFTYXNlK3FzNFpOejV3bjE4LzRkdUFONnFzQkVBNEhqcFEvOWM5QWJnclZNUitvQlFUY1U3KzRvYkVMakVkL3RsTmdCWDJBb0FyTTNBdjAwQXZPUDhBeVFHcUt6aWxnQkdNL1R2SndBZUlBWUE2akgwbitNM0FFL3lUSW5XY3ArRHA3NXY2dkFkL0RvQjBNSDVCOUdIa2FOWThaUE05MngvSGdFYzRPMkgwK01DamlZTzJJMGhmendCTU1DbEQ3SW9BUGpDc0o5REFFenkzZ2RlSUZDVjUvODh5b0N2U1FBVTVTL01PdjcyOTEvYnYvLzUwNUEvNjlMbll0U2ZmZXMxQU92eEkwQUFDQ1FBWUNHajcvYmYrdHZmZjUzNjV3UDlDQUFBQ0NRQVlHR3pOd0xBdWdRQUFBUVNBTkJCd3JQeGhQY0lTUVFBTE1iYUgraEJBTUNpaEFEd0NnRUFBSUVFQVBBdXovOWhQd0lBT2pFa2daVUlBRmlRNS8vQXF3UUFBQVFTQU1CTkhtM0FuZ1FBQUFRU0FOQ1J1MlZnRlFJQUFBSUpBT0FxR3czWWx3QUFnRUFDQUFBQ0NRQUFDQ1FBb0xOZG5wdnY4ajZBeXdRQUFBUVNBQUFRU0FBQVFDQUJBSHpEODMvWW53Q0FBeGlnUUhVQ0FBQUNDUUFBQ0NRQWdLOTRmQUVaQkFBQUJCSUFBQkJJQU1CQnJOS0J5Z1FBOEFmUkFqa0VBQUFFRWdBQUVFZ0FBRUFnQVFBSFd1bVora3F2RlhpZEFBQ0FRQUlBQUFJSkFBQUlKQUFBei84aGtBQ0FneG11UUVVQ0FBQUNDUUFBQ0NRQUlKeEhGSkJKQUFCQUlBRUFBSUVFQUF4Z3pRNVVJd0FnbURDQlhBSUFBQUlKQUFBSUpBQUFJSkFBZ0VHcVBXK3Y5bnFBc1FRQUFBUVNBQUFRU0FBQVFDQUJBSUU4L3djRUFBQUVFZ0F3a0R0dm9Bb0JBQUNCQkFDRXNZVUFXaE1BQUJCSkFBQkFJQUVBZzFuQkF4VUlBQWdpUG9BVEFRQUFnUVFBQUFRU0FBQVFTQURBQkRPZXhYditENXdUQUFBUVNBQUFRQ0FCQUFDQkJBQUU4UHdmZUVzQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBSk9NK21XK2Z3RUFYQ0lBQUNDUUFBQ0FRQUlBSmpwNlBXLzlEMXdqQUdDeW80YTA0US9jSWdDZ2dON0QydkFIM2lNQW9JaGVROXZ3Qis0aEFLQ1FWNGUzNFEvY1N3QkFNYzhPY2NNZmVNU0g3My80OGZmWkx3SzQ3dC8vL09ucS8yYm9BODhTQUFBUXlDTUFBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWowOFgvLy9lM0Q3QmNCQUl6enYvLys5c0VHQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSU5ESDFyNzhlOERaTHdRQU9ONXA1dHNBQUVBZ0FRQUFnUVFBQUFRU0FBQVE2SThBOEVOQUFOamIrYXkzQVFDQVFBSUFBQUlKQUFBSTlGVUErQjBBQU96cDdZeTNBUUNBUUFJQUFBSUpBQUFJOUUwQStCMEFBT3psMG15M0FRQ0FRQUlBQUFKZERBQ1BBUUJnRDlkbXVnMEFBQVFTQUFBUTZHb0FlQXdBQUd1N05jdHRBQUFna0FBQWdFQTNBOEJqQUFCWTAzc3ozQVlBQUFLOUd3QzJBQUN3bG50bXR3MEFBQVFTQUFBUTZLNEE4QmdBQU5adzc4eTJBUUNBUUhjSGdDMEFBTlQyeUt5MkFRQ0FRQThGZ0MwQUFOVDA2SXkyQVFDQVFBOEhnQzBBQU5UeXpHeTJBUUNBUUU4RmdDMEFBTlR3N0V5MkFRQ0FRRThIZ0MwQUFNejF5aXgrYVFNZ0FnQmdqbGRuc0VjQUFCRG81UUN3QlFDQXNYck1YaHNBQUFqVUpRQnNBUUJnakY0enQ5c0dRQVFBd0xGNnpscVBBQUFnVU5jQXNBVUFnR1AwbnJIZE53QWlBQUQ2T21LMkh2SUlRQVFBUUI5SHpWUy9BUUNBUUljRmdDMEFBTHpteUZsNjZBWkFCQURBYzQ2ZW9ZYy9BaEFCQVBDWUViUFRid0FBSU5DUUFMQUZBSUQ3akpxWnd6WUFJZ0FBYmhzNUs0YytBaEFCQUhEWjZCazUvRGNBSWdBQXZqWmpOazc1RWFBSUFJQXZaczNFYWY4S1FBUUFrRzdtTEp6Nnp3QkZBQUNwWnMvQTZmOGRnTmtIQUFDalZaaDkwd09ndFJvSEFRQWpWSmw1SlFLZ3RUb0hBZ0JIcVRUcnlnUkFhN1VPQmdCNnFqYmpTZ1ZBYS9VT0NBQmVWWEcybFF1QTFtb2VGQUE4bytwTUt4a0FyZFU5TUFDNFYrVlpWallBV3F0OWNBQndTL1VaVmpvQVdxdC9nQUR3MWdxenEvd0xQUGY5RHovK1B2czFBTUExS3d6K2svSWJnSE1ySFN3QVdWYWJVVXNGUUd2ckhUQUErMXR4TmkzM2dzOTVKQURBVENzTy9wUGxOZ0RuVmo1NEFOYTIrZ3hhT2dCYVcvOENBTENlSFdiUDhtL2duRWNDQUJ4cGg4Ri9zdndHNE54T0Z3YUFXbmFiTVZ1OW1YTzJBUUQwc052Z1A5bnlUWjBUQWdBOFk5ZkJmN0xWSTRCTGRyK0FBUFNYTUR1MmY0UG5iQU1BdUNWaDhKL0V2TkZ6UWdDQWMwbUQveVR1RFo4VEFnRFpFZ2YvU2V3YlB5Y0VBTElrRC82VCtBTTRKd1FBOW1idy84bEJYQ0VHQVBaZzZGL21VTjRoQkFEV1pQRGY1bkFlSUFZQWFqUDA3K2VnbmlRR0FHb3c5Si9qMERvUUF3QmpHZnF2YzRBSEVBUUFmUm40L1RuUUFRUUJ3R01NL09NNTRFbEVBY0FYaHYwY0RyMG9nUURzd29DdjZmOEJaVExwN3c4WkJMb0FBQUFBU1VWT1JLNUNZSUk9IiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9wbmcifV19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12161a;
+    --panel:#1b2126;
+    --panel-2:#222a30;
+    --panel-3:#2a3339;
+    --ink:#ece9e2;
+    --muted:#93a0a8;
+    --border:#2c363d;
+    --accent:#f2b33d;
+    --accent-ink:#1b140a;
+    --berg:#e76f51;
+    --flach:#4fb3bf;
+    --einfahren:#8fc15c;
+    --cooldown:#9aa6e0;
+    --danger:#e2574c;
+    --chip-ink:#14181b;
+    --radius:14px;
+    --shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 24px rgba(0,0,0,0.35);
+    font-size:16px;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+  }
+  h1,h2,h3,.display{
+    font-family:'Rajdhani', 'Manrope', sans-serif;
+    font-weight:700;
+    letter-spacing:0.01em;
+    text-wrap:balance;
+    margin:0;
+  }
+  .mono{ font-family:'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  a{ color:var(--accent); }
+  button{ font-family:inherit; }
+  ::selection{ background: rgba(242,179,61,0.35); }
+
+  #app{ min-height:100%; padding-bottom:56px; }
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; gap:12px;
+    padding:calc(14px + env(safe-area-inset-top)) 18px 14px;
+    background: linear-gradient(180deg, rgba(18,22,26,0.97), rgba(18,22,26,0.9));
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    width:34px; height:34px; border-radius:9px;
+    background: conic-gradient(from 220deg, var(--berg), var(--accent), var(--flach), var(--berg));
+    display:flex; align-items:center; justify-content:center;
+    font-size:17px; box-shadow: var(--shadow);
+    flex:none;
+  }
+  .brand-name{ font-size:1.28rem; font-weight:700; letter-spacing:0.02em; }
+  .brand-sub{ font-size:0.72rem; color:var(--muted); margin-top:-2px; letter-spacing:0.04em; text-transform:uppercase; }
+  .topbar-spacer{ flex:1; }
+  .sync-pill{
+    display:flex; align-items:center; gap:6px;
+    font-size:0.72rem; color:var(--muted);
+    padding:5px 10px; border-radius:999px; border:1px solid var(--border);
+    white-space:nowrap;
+  }
+  .sync-dot{ width:7px; height:7px; border-radius:50%; background:var(--einfahren); flex:none; }
+  .sync-dot.local{ background:var(--muted); }
+  .sync-dot.err{ background:var(--danger); }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    appearance:none; border:1px solid var(--border); background:var(--panel-2);
+    color:var(--ink); border-radius:10px; padding:10px 16px;
+    font-size:0.92rem; font-weight:600; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px; justify-content:center;
+    transition: transform .08s ease, background .15s ease, border-color .15s ease;
+    -webkit-tap-highlight-color: transparent;
+    min-height:42px;
+  }
+  .btn:hover{ background:var(--panel-3); }
+  .btn:active{ transform: scale(0.97); }
+  .btn-primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .btn-primary:hover{ background:#ffc35c; }
+  .btn-ghost{ background:transparent; border-color:transparent; color:var(--muted); }
+  .btn-ghost:hover{ background:var(--panel-2); color:var(--ink); }
+  .btn-danger{ color:var(--danger); border-color: rgba(226,87,76,0.4); background:transparent; }
+  .btn-danger:hover{ background: rgba(226,87,76,0.12); }
+  .btn-sm{ padding:7px 11px; font-size:0.8rem; min-height:34px; border-radius:8px; }
+  .btn-icon{ padding:8px; min-width:36px; }
+  .btn[disabled]{ opacity:0.4; cursor:not-allowed; }
+
+  /* ---------- layout ---------- */
+  .container{ max-width:920px; margin:0 auto; padding:20px 16px 40px; }
+  .view{ display:none; }
+  .view.active{ display:block; }
+
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin: 28px 0 14px; }
+  .section-head h2{ font-size:1.05rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:600; }
+
+  /* ---------- library ---------- */
+  .lib-header{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:22px; }
+  .lib-title{ font-size:1.7rem; }
+  .lib-title .accent-dot{ color:var(--accent); }
+  .lib-count{ color:var(--muted); font-size:0.9rem; margin-top:2px; }
+
+  .lesson-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap:14px; }
+  .lesson-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px; box-shadow:var(--shadow); cursor:pointer;
+    display:flex; flex-direction:column; gap:10px;
+    transition: border-color .15s ease, transform .1s ease;
+  }
+  .lesson-card:hover{ border-color:#3a464f; transform: translateY(-1px); }
+  .lesson-card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .lesson-card h3{ font-size:1.15rem; }
+  .lesson-meta{ color:var(--muted); font-size:0.82rem; }
+  .profile-bar{ display:flex; height:9px; border-radius:5px; overflow:hidden; background:var(--panel-2); }
+  .profile-seg{ height:100%; }
+  .lesson-stats{ display:flex; gap:14px; font-size:0.8rem; color:var(--muted); }
+  .lesson-stats .mono{ color:var(--ink); }
+  .lesson-card-actions{ display:flex; gap:6px; justify-content:flex-end; margin-top:2px; }
+
+  .empty-state{
+    border:1px dashed var(--border); border-radius:var(--radius); padding:48px 24px;
+    text-align:center; color:var(--muted);
+  }
+  .empty-state .display{ font-size:1.3rem; color:var(--ink); margin-bottom:8px; }
+  .empty-state p{ max-width:420px; margin:0 auto 18px; }
+
+  /* ---------- new lesson form ---------- */
+  .form-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; margin-bottom:24px; box-shadow:var(--shadow);
+  }
+  .form-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:14px; margin-top:14px; }
+  .field label{ display:block; font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
+  .input, .select{
+    width:100%; background:var(--panel-2); border:1px solid var(--border); color:var(--ink);
+    border-radius:9px; padding:10px 11px; font-size:0.95rem; font-family:inherit;
+  }
+  .input:focus, .select:focus{ outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  .input::placeholder{ color:var(--muted); opacity:0.75; }
+  .input.mono{ font-size:1rem; }
+  .toggle-row{ display:flex; gap:8px; margin-top:6px; }
+  .toggle-opt{
+    flex:1; text-align:center; padding:9px; border-radius:8px; border:1px solid var(--border);
+    background:var(--panel-2); color:var(--muted); cursor:pointer; font-size:0.85rem; font-weight:600;
+  }
+  .toggle-opt.active{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .form-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+
+  /* ---------- editor ---------- */
+  .editor-head{
+    display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; justify-content:space-between;
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px 18px; margin-bottom:16px;
+  }
+  .editor-head-fields{ display:flex; flex-wrap:wrap; gap:12px; flex:1; min-width:260px; }
+  .editor-head-fields .field{ min-width:140px; }
+  .editor-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+
+  .summary-strip{
+    display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;
+  }
+  .stat-tile{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:10px 14px; flex:1; min-width:120px;
+  }
+  .stat-tile .stat-label{ font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+  .stat-tile .stat-value{ font-size:1.3rem; font-family:'IBM Plex Mono', monospace; margin-top:2px; }
+  .stat-tile.warn .stat-value{ color:var(--danger); }
+
+  .group{ margin-bottom:18px; }
+  .group-header{
+    display:flex; align-items:center; gap:10px; margin-bottom:8px; padding:0 2px;
+  }
+  .group-header .swatch{ width:10px; height:10px; border-radius:3px; flex:none; }
+  .group-header h3{ font-size:0.95rem; letter-spacing:0.02em; }
+  .group-header .group-count{ color:var(--muted); font-size:0.8rem; }
+  .group-header .spacer{ flex:1; }
+
+  .row{
+    display:grid;
+    grid-template-columns: 28px 92px 1fr 1fr 70px 84px auto;
+    gap:8px; align-items:center;
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:9px 10px; margin-bottom:10px;
+  }
+  .row .idx{ color:var(--muted); font-size:0.78rem; text-align:center; font-family:'IBM Plex Mono',monospace; }
+  .row .bpm-wrap{ display:flex; flex-direction:column; gap:3px; }
+  .row .bpm-input{ width:100%; }
+  .row .bpm-badge{
+    font-size:0.68rem; font-family:'IBM Plex Mono', monospace; padding:2px 6px; border-radius:5px;
+    width:fit-content; font-weight:600;
+  }
+  .row .duration-input{ text-align:center; }
+  .row-actions{ display:flex; gap:8px; }
+  .row-actions .btn{ padding:10px; min-width:44px; min-height:44px; }
+
+  @media (max-width: 700px){
+    .row{ grid-template-columns: 1fr; }
+    .row .idx{ display:none; }
+    .row-actions{ justify-content:flex-end; margin-top:4px; padding-top:8px; border-top:1px solid var(--border); }
+  }
+  @media (max-width: 480px){
+    .brand-sub{ display:none; }
+    #btn-offline-export{ padding:8px; min-width:36px; font-size:0; }
+    #btn-offline-export::before{ content:'⭳'; font-size:1rem; }
+    #btn-spotify-settings{ padding:8px; min-width:36px; font-size:0; }
+    #btn-spotify-settings::before{ content:'🎵'; font-size:1rem; }
+    #btn-cloud-sync{ padding:8px; min-width:36px; font-size:0; }
+    #btn-cloud-sync::before{ content:'☁'; font-size:1rem; }
+  }
+
+  /* ---------- spotify ---------- */
+  .sp-field{ margin-bottom:14px; }
+  .sp-field label{ display:block; font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
+  .sp-row{ display:flex; gap:8px; align-items:center; }
+  .sp-row .input{ flex:1; }
+  .sp-status{ display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--muted); margin-bottom:14px; }
+  .sp-status .sync-dot{ width:8px; height:8px; }
+  .sp-missing{ margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.88rem; }
+  .sp-missing li{ margin-bottom:3px; }
+  .sp-progress{ text-align:center; padding:10px 0 4px; color:var(--muted); font-size:0.9rem; }
+
+  .group-add{ display:flex; justify-content:center; margin-top:4px; }
+
+  .danger-zone{
+    margin-top:36px; padding-top:16px; border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  }
+  .danger-zone p{ color:var(--muted); font-size:0.85rem; margin:0; }
+
+  /* ---------- chips ---------- */
+  .chip{
+    display:inline-flex; align-items:center; gap:5px; font-size:0.72rem; font-weight:700;
+    padding:3px 9px; border-radius:999px; color:var(--chip-ink); white-space:nowrap;
+    letter-spacing:0.01em;
+  }
+  .chip-berg{ background:var(--berg); }
+  .chip-flach{ background:var(--flach); }
+  .chip-einfahren{ background:var(--einfahren); }
+  .chip-cooldown{ background:var(--cooldown); }
+  .chip-warn{ background: var(--danger); color:#1b0d0b; }
+  .chip-muted{ background:var(--panel-3); color:var(--muted); }
+
+  /* ---------- live view ---------- */
+  body.live-mode .topbar{ display:none; }
+  .live-view{ min-height:100vh; display:flex; flex-direction:column; }
+  .live-topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(14px + env(safe-area-inset-top)) 18px 0; }
+  .live-topbar .live-pos{ font-family:'IBM Plex Mono', monospace; color:var(--muted); font-size:0.9rem; }
+  .live-progress{ position:relative; margin:12px 18px 0; }
+  .live-progress-track{ height:8px; border-radius:4px; overflow:hidden; display:flex; background:var(--panel-2); }
+  .live-progress-seg{ height:100%; opacity:0.35; }
+  .live-progress-seg.done{ opacity:0.65; }
+  .live-progress-seg.current{ opacity:1; }
+  .live-main{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:20px; padding:24px 20px; text-align:center;
+  }
+  .live-title{ font-family:'Rajdhani', sans-serif; font-weight:700; font-size:clamp(1.7rem, 6vw, 3rem); line-height:1.12; max-width:820px; text-wrap:balance; }
+  .live-artist{ color:var(--muted); font-size:clamp(0.95rem,2.4vw,1.2rem); margin-top:-10px; }
+  .live-stats{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .live-stat{
+    background:var(--panel); border:1px solid var(--border); border-radius:20px;
+    padding:16px 28px; min-width:150px;
+  }
+  .live-stat .live-stat-label{ font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+  .live-stat .live-stat-value{ font-family:'IBM Plex Mono', monospace; font-size:clamp(2rem,7vw,3.4rem); font-weight:600; margin-top:2px; }
+  .live-stat.timer .live-stat-value.over{ color:var(--danger); }
+  .live-stat .live-stat-sub{ font-size:0.85rem; color:var(--muted); margin-top:2px; }
+  .live-timer-controls{ display:flex; gap:8px; justify-content:center; margin-top:6px; }
+  .live-nextup{ color:var(--muted); font-size:0.95rem; }
+  .live-nextup b{ color:var(--ink); font-weight:600; }
+  .live-upcoming{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; max-width:640px; }
+  .live-upcoming-card{
+    background:var(--panel); border:1px solid var(--border); border-left-width:3px; border-left-style:solid;
+    border-radius:10px; padding:9px 14px; min-width:170px; max-width:230px; text-align:left;
+  }
+  .live-upcoming-label{ font-size:0.66rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; }
+  .live-upcoming-title{ font-size:0.92rem; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .live-upcoming-meta{ display:flex; gap:10px; margin-top:3px; font-size:0.78rem; color:var(--muted); }
+  .live-upcoming-meta .mono{ color:var(--ink); }
+  .live-nav{ display:flex; gap:12px; padding:16px 18px calc(16px + env(safe-area-inset-bottom)); }
+  .live-nav .btn{ flex:1; font-size:1.1rem; padding:18px; min-height:60px; border-radius:16px; }
+  .live-empty{ text-align:center; color:var(--muted); padding:60px 20px; }
+
+  /* ---------- toast & modal ---------- */
+  #toast-root{ position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:100; display:flex; flex-direction:column; gap:8px; align-items:center; }
+  .toast{
+    background:var(--panel-3); border:1px solid var(--border); color:var(--ink);
+    padding:10px 16px; border-radius:10px; font-size:0.85rem; box-shadow:var(--shadow);
+    animation: toast-in .18s ease;
+  }
+  .toast-undo{ display:flex; align-items:center; gap:14px; }
+  .toast-undo-btn{
+    appearance:none; background:none; border:none; color:var(--accent); font-weight:700;
+    font-size:0.85rem; cursor:pointer; padding:4px 2px; flex:none;
+  }
+  @keyframes toast-in{ from{ opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  #modal-root{ position:fixed; inset:0; z-index:200; display:none; }
+  #modal-root.open{ display:flex; align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay{ position:absolute; inset:0; background:rgba(8,10,12,0.6); }
+  .modal{
+    position:relative; background:var(--panel); border:1px solid var(--border); border-radius:16px;
+    padding:22px; max-width:420px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .modal h3{ font-size:1.1rem; margin-bottom:8px; }
+  .modal p{ color:var(--muted); font-size:0.9rem; margin:0 0 18px; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:10px; }
+  .modal textarea{
+    width:100%; min-height:140px; background:var(--panel-2); border:1px solid var(--border);
+    color:var(--ink); border-radius:8px; padding:10px; font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem; resize:vertical;
+  }
+
+  .hint{ font-size:0.78rem; color:var(--muted); margin-top:10px; }
+  .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+</style>
+
+
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">🚴</div>
+    <div>
+      <div class="brand-name">Indoorcycling Planer</div>
+      <div class="brand-sub">Lektionen-Bibliothek</div>
+    </div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <button class="btn btn-ghost btn-sm" id="btn-offline-export" title="Ganze App inkl. Bibliothek als Datei für den Offline-Gebrauch herunterladen">⭳ Offline-Version</button>
+  <button class="btn btn-ghost btn-sm" id="btn-spotify-settings" title="Spotify-Verbindung einrichten">🎵 Spotify</button>
+  <button class="btn btn-ghost btn-sm" id="btn-cloud-sync" title="Geräteübergreifende Synchronisation einrichten">☁ Sync</button>
+  <div class="sync-pill" id="sync-pill"><span class="sync-dot" id="sync-dot"></span><span id="sync-text">wird geladen…</span></div>
+</div>
+
+<div id="app"></div>
+
+<div id="toast-root"></div>
+<div id="modal-root"><div class="modal-overlay" id="modal-overlay"></div><div class="modal" id="modal-body"></div></div>
+
+<script type="application/json" id="state-json">{"lessons":[{"id":"lesson-mt4ifdz0-5tnoqg","name":"Lektion vom 22.08.2026","date":"2026-08-22","durationMin":90,"songs":[{"id":"song-mt4ifdz0-8axx6h","segment":"einfahren","title":"Gfeejd","artist":"Jfhdjd","bpm":"85","hr":"","duration":""},{"id":"song-mt4ifdz0-ey3zqd","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-p2tpkc","segment":"einfahren","title":"Jvkfkkf","artist":"Kfkkfk","bpm":"85","hr":"80","duration":""},{"id":"song-mt4ifdz0-4d9ylu","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-54ylx8","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-pmfcuc","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-vlpp14","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-vvf1cq","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-0839t2","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-fkxv05","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-nvqrcz","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-wrekrw","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-hjnsdg","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz0-jji1ya","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-nsbzt1","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-qu67ev","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-qxywgf","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-wyz8vd","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-awgvwm","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-m5a3fx","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-ff58sj","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-qs87i8","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-o6zykb","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-7uu9f9","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-jm45tr","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ifdz1-9dcj2n","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""}]},{"id":"lesson-mt4jrkop-2yfh1x","name":"Lektion vom 22.08.2026","date":"2026-08-22","durationMin":90,"songs":[{"id":"song-mt4jrkop-9pgg91","segment":"einfahren","title":"","artist":"","bpm":"65","hr":"","duration":""},{"id":"song-mt4jrkop-lbsqbq","segment":"einfahren","title":"","artist":"","bpm":"65","hr":"","duration":""},{"id":"song-mt4jrkop-dfq016","segment":"berg","title":"","artist":"","bpm":"70","hr":"","duration":""},{"id":"song-mt4jrkop-pqxrtr","segment":"berg","title":"","artist":"","bpm":"75","hr":"","duration":""},{"id":"song-mt4jrkop-5vm4qv","segment":"berg","title":"","artist":"","bpm":"85","hr":"","duration":""},{"id":"song-mt4jrkop-sc14xf","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-kjadrn","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-dl0prr","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-xtrvlh","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-u1lrf8","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-b0w88d","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-jemjxb","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-viutmx","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-yr49hh","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-7w4cgj","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-u9doxz","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-crxdjg","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-b0x3wb","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-7n0kby","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-by5z6d","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-nxv4t6","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-zexup1","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-b2gk4q","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-rtvb4v","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-wxx2ws","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4jrkop-r4azr4","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""}]},{"id":"lesson-mt4ktzws-0ctcf4","name":"Lektion vom 22.08.2026","date":"2026-08-22","durationMin":90,"songs":[{"id":"song-mt4ktzws-b27cg3","segment":"einfahren","title":"","artist":"","bpm":"85","hr":"","duration":""},{"id":"song-mt4ktzws-qb697n","segment":"einfahren","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-bnfpz2","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-3ykwts","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-ijllq9","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-caeu9a","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-r56dn4","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-259g0v","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-x7ojxw","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-t1fu9q","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-hg0ldl","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-3mr0f3","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-o7xiri","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-1s9nz1","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-behnek","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-5zxak0","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-szcf27","segment":"berg","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-2wv8hy","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-e5e3ko","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-hih0lh","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-65xafv","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-c1lazw","segment":"flach","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-dvlgf1","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-2t5ivx","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-emz3xk","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""},{"id":"song-mt4ktzws-yebkvd","segment":"cooldown","title":"","artist":"","bpm":"","hr":"","duration":""}]}]}</script>
+<script id="app-script">
+(function(){
+  "use strict";
+
+  /* ============== constants ============== */
+  var SEGMENT_LABEL = { einfahren:"Einfahren", berg:"Berg", flach:"Flach", cooldown:"Cooldown" };
+  var SEGMENT_ORDER = ["einfahren","berg","flach","cooldown"];
+  var HR_OPTIONS = [65,70,75,80,85,90];
+  var AVG_SONG_MIN = 3.5;
+
+  /* ============== state ============== */
+  var STATE = { lessons: [] };
+  try {
+    var raw = document.getElementById('state-json').textContent;
+    var parsed = JSON.parse(raw || '{"lessons":[]}');
+    if (parsed && Array.isArray(parsed.lessons)) STATE = parsed;
+  } catch(e){ console.warn('Konnte gespeicherten Stand nicht lesen, starte leer.', e); }
+
+  var VIEW = { name: 'library', lessonId: null, showNewForm: false, liveIndex: 0 };
+
+  // A successful artifact publish() reloads THIS view (fresh page load, all JS
+  // state reset) — that's how multi-device sync works. VIEW (which screen /
+  // which lesson is open) is ephemeral and NOT part of the published STATE, so
+  // without this, every autosave while editing would silently drop the user
+  // back to the library mid-typing. We stash VIEW into sessionStorage right
+  // before every publish and restore it here at boot — sessionStorage survives
+  // an in-place reload of the same tab/view (unlike plain JS variables).
+  var VIEW_STASH_KEY = 'taktfahrt_view_stash_v1';
+  function stashViewForReload(){
+    try{
+      sessionStorage.setItem(VIEW_STASH_KEY, JSON.stringify({ name: VIEW.name, lessonId: VIEW.lessonId }));
+    } catch(e){ /* best-effort only */ }
+  }
+  (function restoreViewFromStash(){
+    try{
+      var raw = sessionStorage.getItem(VIEW_STASH_KEY);
+      if(!raw) return;
+      sessionStorage.removeItem(VIEW_STASH_KEY);
+      var stashed = JSON.parse(raw);
+      if(stashed && (stashed.name === 'editor' || stashed.name === 'live') && stashed.lessonId && findLesson(stashed.lessonId)){
+        VIEW.name = stashed.name;
+        VIEW.lessonId = stashed.lessonId;
+      }
+    } catch(e){ /* ignore, fall back to library */ }
+  })();
+
+  /* live-view timer state — ephemeral, not persisted */
+  var LIVE_TIMER = { running:false, elapsed:0, intervalId:null };
+
+  /* ============== helpers ============== */
+  function uid(prefix){ return (prefix||'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
+  function parseDurationToSeconds(str){
+    if(str==null || str==='') return null;
+    var s = String(str).trim();
+    if(/^\d+:\d{1,2}$/.test(s)){
+      var parts = s.split(':');
+      var sec = parseInt(parts[1],10);
+      if(sec>59) return null;
+      return parseInt(parts[0],10)*60 + sec;
+    }
+    if(/^\d+$/.test(s)) return parseInt(s,10)*60; // bare number = minutes
+    return null;
+  }
+  function formatSeconds(total){
+    total = Math.max(0, Math.round(total));
+    var m = Math.floor(total/60), s = total%60;
+    return m + ':' + String(s).padStart(2,'0');
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function fmtDate(iso){
+    if(!iso) return '–';
+    var p = iso.split('-'); if(p.length!==3) return iso;
+    return p[2] + '.' + p[1] + '.' + p[0];
+  }
+  function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+
+  function effectiveBpm(raw){
+    var n = Number(raw);
+    if(!raw || isNaN(n) || n<=0) return null;
+    return n > 110 ? Math.round(n/2) : Math.round(n);
+  }
+  function classify(eff){
+    if(eff==null) return null;
+    if(eff>=60 && eff<=80) return 'berg';
+    if(eff>80 && eff<=110) return 'flach';
+    return 'ausserhalb';
+  }
+  function findLesson(id){
+    for(var i=0;i<STATE.lessons.length;i++) if(STATE.lessons[i].id===id) return STATE.lessons[i];
+    return null;
+  }
+
+  function newRow(segment){
+    return { id: uid('song'), segment: segment, title:'', artist:'', bpm:'', hr:'', duration:'' };
+  }
+
+  function buildBlockSequence(bergBlocks, flachBlocks, startWith){
+    var b=bergBlocks, f=flachBlocks, turn=startWith, seq=[];
+    while(b>0 || f>0){
+      if(turn==='berg' && b>0){ seq.push('berg'); b--; }
+      else if(turn==='flach' && f>0){ seq.push('flach'); f--; }
+      else if(b>0){ seq.push('berg'); b--; }
+      else if(f>0){ seq.push('flach'); f--; }
+      turn = (turn==='berg') ? 'flach' : 'berg';
+    }
+    return seq;
+  }
+
+  function buildScaffold(opts){
+    var rows = [];
+    rows.push(newRow('einfahren'));
+    rows.push(newRow('einfahren'));
+    var seq = buildBlockSequence(opts.bergBlocks, opts.flachBlocks, opts.startWith);
+    seq.forEach(function(type){
+      for(var i=0;i<opts.blockSize;i++) rows.push(newRow(type));
+    });
+    for(var i=0;i<opts.cooldown;i++) rows.push(newRow('cooldown'));
+    return rows;
+  }
+
+  /* ============== persistence ============== */
+  var artifactApi = null, downloadsApi = null;
+  var capabilityMode = 'checking'; // 'artifact' | 'local' | 'checking'
+
+  function setSyncUI(mode, extra){
+    var dot = document.getElementById('sync-dot');
+    var text = document.getElementById('sync-text');
+    if(!dot||!text) return;
+    dot.className = 'sync-dot';
+    if(mode==='artifact'){ text.textContent = extra || 'gesichert · alle Geräte'; }
+    else if(mode==='cloud'){ text.textContent = extra || 'Cloud-Sync aktiv'; }
+    else if(mode==='local'){ dot.classList.add('local'); text.textContent = extra || 'nur dieses Gerät'; }
+    else if(mode==='saving'){ text.textContent = 'speichert…'; }
+    else if(mode==='err'){ dot.classList.add('err'); text.textContent = extra || 'Fehler beim Speichern'; }
+    else { dot.classList.add('local'); text.textContent = 'wird geladen…'; }
+  }
+
+  function initCapabilities(){
+    if(!(window.claude && typeof window.claude.use === 'function')){
+      capabilityMode = 'local'; loadLocalFallback(); setSyncUI('local'); return;
+    }
+    window.claude.use('artifact').then(function(api){
+      if(api){ artifactApi = api; capabilityMode='artifact'; setSyncUI('artifact'); }
+      else { capabilityMode='local'; var changed = loadLocalFallback(); setSyncUI('local'); if(changed) render(); }
+    }).catch(function(){ capabilityMode='local'; var changed = loadLocalFallback(); setSyncUI('local'); if(changed) render(); });
+    window.claude.use('downloads').then(function(api){ downloadsApi = api; }).catch(function(){ downloadsApi = null; });
+  }
+
+  // Capture the static shell ONCE, synchronously, before render() ever touches the DOM —
+  // never rebuilt from document.documentElement.outerHTML later (that would carry runtime cruft).
+  var HEAD_HTML = '<!doctype html>\n'
+    + document.documentElement.outerHTML.split('<script type="application/json" id="state-json">')[0]
+    + '<script type="application/json" id="state-json">';
+
+  // Build the full replacement document from HEAD_HTML + current STATE + the app-script's own
+  // (unchanged) source, read live off the DOM. This is the "same way the page was authored" —
+  // only the embedded STATE JSON ever changes between publishes.
+  function buildFullHtml(){
+    var appScript = document.getElementById('app-script');
+    var json = JSON.stringify(STATE);
+    var betweenStateAndScript = '<' + '/script>\n<script id="app-script">';
+    var scriptSrc = appScript.textContent;
+    var afterScript = '<' + '/script>\n</body>\n</html>';
+    return HEAD_HTML + json + betweenStateAndScript + scriptSrc + afterScript;
+  }
+
+  function safeLocalStorageSet(key, value){
+    try{ localStorage.setItem(key, value); return true; }
+    catch(e){ console.error('localStorage.setItem failed', e); return false; }
+  }
+  function safeLocalStorageGet(key){
+    try{ return localStorage.getItem(key); }
+    catch(e){ console.error('localStorage.getItem failed', e); return null; }
+  }
+
+  var saveTimer = null;
+  var localStorageWarned = false;
+  function persist(showToastMsg){
+    setSyncUI('saving');
+    var storedLocally = safeLocalStorageSet('taktfahrt_state_v1', JSON.stringify(STATE));
+    if(!storedLocally && !localStorageWarned && capabilityMode !== 'artifact'){
+      localStorageWarned = true;
+      toast('Hinweis: lokaler Speicher nicht verfügbar – Änderungen gelten nur für diese Sitzung.');
+    }
+    if(capabilityMode === 'artifact' && artifactApi){
+      var html = buildFullHtml();
+      stashViewForReload(); // this view reloads on success (and on conflict) — see restoreViewFromStash()
+      artifactApi.publish(html).then(function(){
+        // view reloads automatically on success
+      }).catch(function(err){
+        console.error('publish failed', err);
+        if(err && err.code === 'conflict'){ /* reload incoming, do nothing */ return; }
+        setSyncUI('err', 'nur lokal gesichert (Fehler)');
+        if(showToastMsg) toast('Konnte nicht geräteübergreifend speichern – lokal gesichert.');
+      });
+    } else if(isCloudConfigured()){
+      cloudPushState();
+    } else {
+      setSyncUI('local');
+    }
+    if(showToastMsg) toast(showToastMsg);
+  }
+  function persistDebounced(){
+    clearTimeout(saveTimer);
+    // Longer debounce on purpose: every save that reaches the artifact capability
+    // reloads this view (see stashViewForReload above). A short debounce meant a
+    // reload could land mid-keystroke; this gives typing a real pause first.
+    saveTimer = setTimeout(function(){ persist(); }, 2500);
+  }
+
+  // In 'local' mode (no artifact capability, e.g. running standalone from GitHub
+  // Pages or a plain file) there is no republish step that keeps the embedded
+  // state-json current — it's frozen at whatever was last exported. localStorage
+  // is the only thing that actually persists across a reload/reopen in that mode,
+  // so it must win over the embedded seed data whenever it exists at all (even an
+  // intentionally emptied library), not only when the embedded data is empty.
+  // In 'artifact' mode the embedded JSON IS the current, multi-device-synced
+  // truth (every publish rewrites it), so this is never called there.
+  function loadLocalFallback(){
+    try{
+      var cached = localStorage.getItem('taktfahrt_state_v1');
+      if(cached === null) return false; // never saved locally yet — keep the shipped seed data
+      var parsedCache = JSON.parse(cached);
+      if(parsedCache && Array.isArray(parsedCache.lessons)){
+        STATE = parsedCache;
+        return true;
+      }
+    } catch(e){}
+    return false;
+  }
+
+  /* ============== toast / modal ============== */
+  function toast(msg){
+    var root = document.getElementById('toast-root');
+    var el = document.createElement('div');
+    el.className = 'toast'; el.textContent = msg;
+    root.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 2600);
+  }
+  function toastWithUndo(msg, actionLabel, onAction){
+    var root = document.getElementById('toast-root');
+    var el = document.createElement('div');
+    el.className = 'toast toast-undo';
+    var msgSpan = document.createElement('span');
+    msgSpan.textContent = msg;
+    var btn = document.createElement('button');
+    btn.className = 'toast-undo-btn';
+    btn.type = 'button';
+    btn.textContent = actionLabel;
+    var timer = setTimeout(function(){ el.remove(); }, 6000);
+    btn.addEventListener('click', function(){
+      clearTimeout(timer);
+      el.remove();
+      onAction();
+    });
+    el.appendChild(msgSpan);
+    el.appendChild(btn);
+    root.appendChild(el);
+  }
+
+  function showModal(html, onMount){
+    var root = document.getElementById('modal-root');
+    var body = document.getElementById('modal-body');
+    body.innerHTML = html;
+    root.classList.add('open');
+    if(onMount) onMount(body);
+  }
+  function closeModal(){ document.getElementById('modal-root').classList.remove('open'); }
+  document.getElementById('modal-overlay').addEventListener('click', closeModal);
+
+  function confirmModal(opts){
+    showModal(
+      '<h3>'+esc(opts.title)+'</h3><p>'+esc(opts.body)+'</p>'+
+      '<div class="modal-actions">'+
+        '<button class="btn btn-ghost" data-act="cancel">Abbrechen</button>'+
+        '<button class="btn '+(opts.danger?'btn-danger':'btn-primary')+'" data-act="confirm">'+esc(opts.confirmLabel||'Bestätigen')+'</button>'+
+      '</div>',
+      function(body){
+        body.querySelector('[data-act="cancel"]').addEventListener('click', closeModal);
+        body.querySelector('[data-act="confirm"]').addEventListener('click', function(){ closeModal(); opts.onConfirm(); });
+      }
+    );
+  }
+
+  /* ============== rendering ============== */
+  var appEl = document.getElementById('app');
+
+  function render(){
+    document.body.classList.toggle('live-mode', VIEW.name === 'live');
+    if(VIEW.name === 'live' && VIEW.lessonId && findLesson(VIEW.lessonId)){
+      appEl.innerHTML = renderLive(findLesson(VIEW.lessonId));
+      bindLiveEvents(findLesson(VIEW.lessonId));
+    } else if(VIEW.name === 'editor' && VIEW.lessonId && findLesson(VIEW.lessonId)){
+      appEl.innerHTML = renderEditor(findLesson(VIEW.lessonId));
+      bindEditorEvents(findLesson(VIEW.lessonId));
+    } else {
+      VIEW.name = 'library';
+      appEl.innerHTML = renderLibrary();
+      bindLibraryEvents();
+      maybeCloudPull();
+    }
+  }
+
+  function enterLive(lessonId){
+    stopLiveTimer();
+    LIVE_TIMER.elapsed = 0;
+    VIEW.name = 'live'; VIEW.lessonId = lessonId; VIEW.liveIndex = 0;
+    render();
+  }
+  function exitLive(){
+    stopLiveTimer();
+    VIEW.name = 'editor';
+    render();
+  }
+  function stopLiveTimer(){
+    if(LIVE_TIMER.intervalId){ clearInterval(LIVE_TIMER.intervalId); LIVE_TIMER.intervalId = null; }
+    LIVE_TIMER.running = false;
+  }
+  function goLiveIndex(lesson, newIndex){
+    if(newIndex<0 || newIndex>=lesson.songs.length) return;
+    stopLiveTimer();
+    LIVE_TIMER.elapsed = 0;
+    VIEW.liveIndex = newIndex;
+    render();
+  }
+
+  function segStats(lesson){
+    var counts = {einfahren:0, berg:0, flach:0, cooldown:0};
+    lesson.songs.forEach(function(s){ counts[s.segment] = (counts[s.segment]||0)+1; });
+    return counts;
+  }
+
+  function profileBarHtml(lesson){
+    var total = lesson.songs.length || 1;
+    return '<div class="profile-bar">' + lesson.songs.map(function(s){
+      var color = 'var(--'+s.segment+')';
+      var w = (100/total).toFixed(3);
+      return '<div class="profile-seg" style="width:'+w+'%;background:'+color+';"></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderLibrary(){
+    var lessons = STATE.lessons.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
+    var listHtml;
+    if(lessons.length===0 && !VIEW.showNewForm){
+      listHtml = '<div class="empty-state">' +
+        '<div class="display">Noch keine Lektion gespeichert</div>' +
+        '<p>Leg oben rechts deine erste Indoor-Cycling-Lektion an: Dauer und Berg-/Flach-Blöcke festlegen, Songs eintragen, BPM prüfen lassen. Alles bleibt hier gespeichert, auf iPhone und iPad.</p>' +
+      '</div>';
+    } else {
+      listHtml = '<div class="lesson-grid">' + lessons.map(function(l){
+        var counts = segStats(l);
+        var est = Math.round(l.songs.length * AVG_SONG_MIN);
+        return '<div class="lesson-card" data-open="'+l.id+'">' +
+          '<div class="lesson-card-top">' +
+            '<div><h3>'+esc(l.name)+'</h3><div class="lesson-meta">'+fmtDate(l.date)+' · Ziel '+esc(l.durationMin)+' Min.</div></div>' +
+          '</div>' +
+          profileBarHtml(l) +
+          '<div class="lesson-stats">' +
+            '<span><span class="mono">'+l.songs.length+'</span> Songs</span>' +
+            '<span>~<span class="mono">'+est+'</span> Min.</span>' +
+            '<span><span class="mono">'+counts.berg+'</span> Berg</span>' +
+            '<span><span class="mono">'+counts.flach+'</span> Flach</span>' +
+          '</div>' +
+          '<div class="lesson-card-actions">' +
+            '<button class="btn btn-sm btn-primary" data-live="'+l.id+'" title="Lektion starten" '+(l.songs.length?'':'disabled')+'>▶ Starten</button>' +
+            '<button class="btn btn-sm btn-ghost" data-dup="'+l.id+'" title="Duplizieren">⧉ Duplizieren</button>' +
+            '<button class="btn btn-sm btn-ghost" data-csv="'+l.id+'" title="Als CSV exportieren">⭳ CSV</button>' +
+            '<button class="btn btn-sm btn-danger" data-del="'+l.id+'" title="Löschen">Löschen</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+
+    var newFormHtml = VIEW.showNewForm ? renderNewForm() : '';
+    var topAction = VIEW.showNewForm ? '' : '<button class="btn btn-primary" data-act="new">+ Neue Lektion</button>';
+
+    return '<div class="container">' +
+      '<div class="lib-header">' +
+        '<div><div class="lib-title display">Deine Bibliothek</div><div class="lib-count">'+STATE.lessons.length+' gespeicherte Lektion'+(STATE.lessons.length===1?'':'en')+'</div></div>' +
+        topAction +
+      '</div>' +
+      newFormHtml +
+      listHtml +
+    '</div>';
+  }
+
+  function renderNewForm(){
+    var d = todayISO();
+    return '<div class="form-card">' +
+      '<h2 class="display" style="font-size:1.2rem;">Neue Lektion anlegen</h2>' +
+      '<div class="form-grid">' +
+        '<div class="field"><label>Name</label><input class="input" id="nf-name" value="Lektion vom '+fmtDate(d)+'"></div>' +
+        '<div class="field"><label>Datum</label><input class="input" type="date" id="nf-date" value="'+d+'"></div>' +
+        '<div class="field"><label>Dauer (Minuten)</label><input class="input mono" type="number" id="nf-duration" value="90" min="20" max="180"></div>' +
+        '<div class="field"><label>Berg-Blöcke</label><input class="input mono" type="number" id="nf-berg" value="2" min="0" max="10"></div>' +
+        '<div class="field"><label>Flach-Blöcke</label><input class="input mono" type="number" id="nf-flach" value="2" min="0" max="10"></div>' +
+        '<div class="field"><label>Songs pro Block</label><input class="input mono" type="number" id="nf-blocksize" value="5" min="1" max="12"></div>' +
+        '<div class="field"><label>Cooldown-Songs</label><input class="input mono" type="number" id="nf-cooldown" value="4" min="2" max="8"></div>' +
+        '<div class="field"><label>Start mit</label>' +
+          '<div class="toggle-row">' +
+            '<div class="toggle-opt active" data-start="berg">Berg</div>' +
+            '<div class="toggle-opt" data-start="flach">Flach</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="hint">Einfahren ist fix 2 Songs. Das Gerüst kannst du danach frei anpassen – Songs hinzufügen, entfernen oder verschieben.</div>' +
+      '<div class="form-actions">' +
+        '<button class="btn btn-ghost" data-act="cancel-new">Abbrechen</button>' +
+        '<button class="btn btn-primary" data-act="create">Gerüst erstellen</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function rowBadge(row){
+    var eff = effectiveBpm(row.bpm);
+    if(eff==null) return '<span class="bpm-badge chip-muted" style="display:inline-block;">– BPM</span>';
+    var cls = classify(eff);
+    var raw = Number(row.bpm);
+    var halved = raw > 110;
+    var label = halved ? (eff + ' (½ von '+raw+')') : String(eff);
+    if(row.segment==='berg' || row.segment==='flach'){
+      var mismatch = cls !== row.segment;
+      if(mismatch){
+        return '<span class="bpm-badge chip-warn">⚠ '+label+' BPM · eher '+(cls==='ausserhalb'?'ausserhalb':SEGMENT_LABEL[cls])+'</span>';
+      }
+      return '<span class="bpm-badge chip-'+row.segment+'">'+label+' BPM · '+SEGMENT_LABEL[row.segment]+'</span>';
+    }
+    return '<span class="bpm-badge chip-'+ (cls==='ausserhalb'?'muted':cls) +'">'+label+' BPM</span>';
+  }
+
+  function renderGroups(lesson){
+    var groups = [];
+    var cur = null;
+    lesson.songs.forEach(function(row, idx){
+      if(!cur || cur.segment !== row.segment){
+        cur = { segment: row.segment, rows: [] };
+        groups.push(cur);
+      }
+      cur.rows.push({row: row, idx: idx});
+    });
+
+    var blockCounters = {berg:0, flach:0};
+    return groups.map(function(g){
+      var label = SEGMENT_LABEL[g.segment];
+      if(g.segment==='berg' || g.segment==='flach'){
+        blockCounters[g.segment]++;
+        label += ' · Block ' + blockCounters[g.segment];
+      }
+      var rowsHtml = g.rows.map(function(item){
+        var row = item.row, idx = item.idx;
+        return '<div class="row" data-row="'+row.id+'">' +
+          '<div class="idx mono">'+(idx+1)+'</div>' +
+          '<div class="bpm-wrap">' +
+            '<input class="input mono bpm-input" type="number" placeholder="BPM" value="'+esc(row.bpm)+'" data-field="bpm" data-row="'+row.id+'">' +
+            rowBadge(row) +
+          '</div>' +
+          '<input class="input" placeholder="Songtitel" value="'+esc(row.title)+'" data-field="title" data-row="'+row.id+'">' +
+          '<input class="input" placeholder="Interpret" value="'+esc(row.artist)+'" data-field="artist" data-row="'+row.id+'">' +
+          '<input class="input mono duration-input" placeholder="mm:ss" value="'+esc(row.duration)+'" data-field="duration" data-row="'+row.id+'" title="Song-Dauer, z.B. 3:30">' +
+          '<select class="select" data-field="hr" data-row="'+row.id+'">' +
+            '<option value="">HR –</option>' +
+            HR_OPTIONS.map(function(v){ return '<option value="'+v+'" '+(String(row.hr)===String(v)?'selected':'')+'>'+v+'%</option>'; }).join('') +
+          '</select>' +
+          '<div class="row-actions">' +
+            '<button class="btn btn-icon btn-ghost" data-up="'+row.id+'" title="Nach oben" aria-label="Nach oben">▲</button>' +
+            '<button class="btn btn-icon btn-ghost" data-down="'+row.id+'" title="Nach unten" aria-label="Nach unten">▼</button>' +
+            '<button class="btn btn-icon btn-ghost" data-remove="'+row.id+'" title="Entfernen" aria-label="Entfernen">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="group">' +
+        '<div class="group-header">' +
+          '<div class="swatch" style="background:var(--'+g.segment+')"></div>' +
+          '<h3>'+label+'</h3>' +
+          '<div class="group-count">'+g.rows.length+' Song'+(g.rows.length===1?'':'s')+'</div>' +
+          '<div class="spacer"></div>' +
+        '</div>' +
+        rowsHtml +
+        '<div class="group-add"><button class="btn btn-sm btn-ghost" data-add-to="'+g.segment+'" data-after="'+g.rows[g.rows.length-1].row.id+'">+ Song zu '+label.split(' · ')[0]+' hinzufügen</button></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderEditor(lesson){
+    var counts = segStats(lesson);
+    var est = Math.round(lesson.songs.length * AVG_SONG_MIN);
+    var warnCount = lesson.songs.filter(function(s){
+      var eff = effectiveBpm(s.bpm);
+      return eff!=null && (s.segment==='berg'||s.segment==='flach') && classify(eff)!==s.segment;
+    }).length;
+
+    return '<div class="container">' +
+      '<button class="btn btn-ghost" data-act="back" style="margin-bottom:24px;">← Zur Bibliothek</button>' +
+      '<div class="editor-head">' +
+        '<div class="editor-head-fields">' +
+          '<div class="field"><label>Name</label><input class="input" id="ed-name" value="'+esc(lesson.name)+'"></div>' +
+          '<div class="field"><label>Datum</label><input class="input" type="date" id="ed-date" value="'+esc(lesson.date)+'"></div>' +
+          '<div class="field"><label>Ziel-Dauer (Min.)</label><input class="input mono" type="number" id="ed-duration" value="'+esc(lesson.durationMin)+'"></div>' +
+        '</div>' +
+        '<div class="editor-actions">' +
+          '<button class="btn btn-ghost" data-act="csv">⭳ CSV export</button>' +
+          '<button class="btn btn-ghost" data-act="spotify" '+(lesson.songs.length? '' : 'disabled')+'>🎵 Playlist erstellen</button>' +
+          '<button class="btn btn-ghost" data-act="live" '+(lesson.songs.length? '' : 'disabled')+'>▶ Lektion starten</button>' +
+          '<button class="btn btn-primary" data-act="save">Speichern</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="summary-strip">' +
+        '<div class="stat-tile"><div class="stat-label">Songs</div><div class="stat-value">'+lesson.songs.length+'</div></div>' +
+        '<div class="stat-tile"><div class="stat-label">~ Dauer</div><div class="stat-value">'+est+'<span style="font-size:0.9rem;color:var(--muted);"> / '+esc(lesson.durationMin)+' Min.</span></div></div>' +
+        '<div class="stat-tile"><div class="stat-label">Berg</div><div class="stat-value" style="color:var(--berg)">'+counts.berg+'</div></div>' +
+        '<div class="stat-tile"><div class="stat-label">Flach</div><div class="stat-value" style="color:var(--flach)">'+counts.flach+'</div></div>' +
+        '<div class="stat-tile'+(warnCount?' warn':'')+'"><div class="stat-label">Warnungen</div><div class="stat-value">'+warnCount+'</div></div>' +
+      '</div>' +
+      renderGroups(lesson) +
+      '<div class="danger-zone">' +
+        '<p>HR-Spalte trägst du selbst ein, wenn du die Intervalle im Detail planst.</p>' +
+        '<button class="btn btn-danger" data-act="delete-lesson">Lektion löschen</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ============== event binding ============== */
+  function bindLibraryEvents(){
+    var root = appEl;
+    var newBtn = root.querySelector('[data-act="new"]');
+    if(newBtn) newBtn.addEventListener('click', function(){ VIEW.showNewForm = true; render(); });
+    var cancelBtn = root.querySelector('[data-act="cancel-new"]');
+    if(cancelBtn) cancelBtn.addEventListener('click', function(){ VIEW.showNewForm = false; render(); });
+
+    var startToggle = root.querySelectorAll('[data-start]');
+    startToggle.forEach(function(el){
+      el.addEventListener('click', function(){
+        startToggle.forEach(function(o){ o.classList.remove('active'); });
+        el.classList.add('active');
+      });
+    });
+
+    var createBtn = root.querySelector('[data-act="create"]');
+    if(createBtn) createBtn.addEventListener('click', function(){
+      var name = root.querySelector('#nf-name').value.trim() || 'Neue Lektion';
+      var date = root.querySelector('#nf-date').value || todayISO();
+      var duration = clamp(parseInt(root.querySelector('#nf-duration').value,10)||90, 10, 240);
+      var berg = clamp(parseInt(root.querySelector('#nf-berg').value,10)||0, 0, 20);
+      var flach = clamp(parseInt(root.querySelector('#nf-flach').value,10)||0, 0, 20);
+      var blockSize = clamp(parseInt(root.querySelector('#nf-blocksize').value,10)||5, 1, 20);
+      var cooldown = clamp(parseInt(root.querySelector('#nf-cooldown').value,10)||4, 0, 12);
+      var startEl = root.querySelector('[data-start].active');
+      var startWith = startEl ? startEl.getAttribute('data-start') : 'berg';
+
+      var lesson = {
+        id: uid('lesson'),
+        name: name, date: date, durationMin: duration,
+        songs: buildScaffold({bergBlocks:berg, flachBlocks:flach, blockSize:blockSize, cooldown:cooldown, startWith:startWith})
+      };
+      STATE.lessons.push(lesson);
+      VIEW.showNewForm = false;
+      VIEW.name = 'editor'; VIEW.lessonId = lesson.id;
+      persist('Lektion angelegt');
+      render();
+    });
+
+    root.querySelectorAll('[data-open]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        if(e.target.closest('[data-dup],[data-csv],[data-del],[data-live]')) return;
+        VIEW.name='editor'; VIEW.lessonId = el.getAttribute('data-open'); render();
+      });
+    });
+    root.querySelectorAll('[data-live]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.stopPropagation();
+        var id = el.getAttribute('data-live');
+        var l = findLesson(id);
+        if(!l || !l.songs.length) return;
+        enterLive(id);
+      });
+    });
+    root.querySelectorAll('[data-dup]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.stopPropagation();
+        var src = findLesson(el.getAttribute('data-dup'));
+        if(!src) return;
+        var copy = JSON.parse(JSON.stringify(src));
+        copy.id = uid('lesson');
+        copy.name = src.name + ' (Kopie)';
+        copy.songs.forEach(function(s){ s.id = uid('song'); });
+        STATE.lessons.push(copy);
+        persist('Lektion dupliziert');
+        render();
+      });
+    });
+    root.querySelectorAll('[data-csv]').forEach(function(el){
+      el.addEventListener('click', function(e){ e.stopPropagation(); exportCsv(findLesson(el.getAttribute('data-csv'))); });
+    });
+    root.querySelectorAll('[data-del]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.stopPropagation();
+        var id = el.getAttribute('data-del');
+        var l = findLesson(id);
+        if(!l) return;
+        confirmModal({
+          title: 'Lektion löschen?',
+          body: '"'+l.name+'" wird endgültig gelöscht.',
+          confirmLabel: 'Löschen', danger:true,
+          onConfirm: function(){
+            STATE.lessons = STATE.lessons.filter(function(x){ return x.id!==id; });
+            persist('Lektion gelöscht');
+            render();
+          }
+        });
+      });
+    });
+  }
+
+  function bindEditorEvents(lesson){
+    var root = appEl;
+    root.querySelector('[data-act="back"]').addEventListener('click', function(){
+      var lessonId = lesson.id;
+      VIEW.name='library'; VIEW.lessonId=null; render();
+      toastWithUndo('Zurück zur Bibliothek', 'Rückgängig', function(){
+        VIEW.name='editor'; VIEW.lessonId=lessonId; render();
+      });
+    });
+    root.querySelector('#ed-name').addEventListener('input', function(e){ lesson.name = e.target.value; persistDebounced(); });
+    root.querySelector('#ed-date').addEventListener('input', function(e){ lesson.date = e.target.value; persistDebounced(); });
+    root.querySelector('#ed-duration').addEventListener('input', function(e){ lesson.durationMin = parseInt(e.target.value,10)||lesson.durationMin; persistDebounced(); });
+
+    root.querySelector('[data-act="save"]').addEventListener('click', function(){ persist('Gespeichert'); });
+    root.querySelector('[data-act="csv"]').addEventListener('click', function(){ exportCsv(lesson); });
+    var spBtn = root.querySelector('[data-act="spotify"]');
+    if(spBtn) spBtn.addEventListener('click', function(){ if(lesson.songs.length) createSpotifyPlaylistForLesson(lesson); });
+    var liveBtn = root.querySelector('[data-act="live"]');
+    if(liveBtn) liveBtn.addEventListener('click', function(){ if(lesson.songs.length) enterLive(lesson.id); });
+    root.querySelector('[data-act="delete-lesson"]').addEventListener('click', function(){
+      confirmModal({
+        title:'Lektion löschen?', body:'"'+lesson.name+'" wird endgültig gelöscht.',
+        confirmLabel:'Löschen', danger:true,
+        onConfirm:function(){
+          STATE.lessons = STATE.lessons.filter(function(x){ return x.id!==lesson.id; });
+          VIEW.name='library'; VIEW.lessonId=null;
+          persist('Lektion gelöscht'); render();
+        }
+      });
+    });
+
+    root.querySelectorAll('input[data-field], select[data-field]').forEach(function(el){
+      el.addEventListener('input', function(){
+        var rowId = el.getAttribute('data-row');
+        var field = el.getAttribute('data-field');
+        var row = lesson.songs.find(function(s){ return s.id===rowId; });
+        if(!row) return;
+        row[field] = el.value;
+        if(field==='bpm'){
+          // live-update just this row's badge + summary without full re-render (keeps focus)
+          var wrap = el.closest('.bpm-wrap');
+          var badge = wrap.querySelector('.bpm-badge');
+          badge.outerHTML = rowBadge(row);
+          updateSummaryStrip(lesson);
+        }
+        persistDebounced();
+      });
+    });
+
+    root.querySelectorAll('[data-up]').forEach(function(el){
+      el.addEventListener('click', function(){ moveRow(lesson, el.getAttribute('data-up'), -1); });
+    });
+    root.querySelectorAll('[data-down]').forEach(function(el){
+      el.addEventListener('click', function(){ moveRow(lesson, el.getAttribute('data-down'), 1); });
+    });
+    root.querySelectorAll('[data-remove]').forEach(function(el){
+      el.addEventListener('click', function(){
+        var id = el.getAttribute('data-remove');
+        var removedIdx = lesson.songs.findIndex(function(s){ return s.id===id; });
+        if(removedIdx===-1) return;
+        var removedRow = lesson.songs[removedIdx];
+        lesson.songs = lesson.songs.filter(function(s){ return s.id!==id; });
+        persistDebounced(); render();
+        toastWithUndo('Song entfernt', 'Rückgängig', function(){
+          lesson.songs.splice(Math.min(removedIdx, lesson.songs.length), 0, removedRow);
+          persistDebounced(); render();
+        });
+      });
+    });
+    root.querySelectorAll('[data-add-to]').forEach(function(el){
+      el.addEventListener('click', function(){
+        var seg = el.getAttribute('data-add-to');
+        var afterId = el.getAttribute('data-after');
+        var idx = lesson.songs.findIndex(function(s){ return s.id===afterId; });
+        lesson.songs.splice(idx+1, 0, newRow(seg));
+        persistDebounced(); render();
+      });
+    });
+  }
+
+  /* ============== live view (used during the actual lesson) ============== */
+  function upcomingCardHtml(row, label){
+    if(!row) return '';
+    var eff = effectiveBpm(row.bpm);
+    return '<div class="live-upcoming-card" style="border-left-color:var(--'+row.segment+')">' +
+      '<div class="live-upcoming-label">'+label+' · '+SEGMENT_LABEL[row.segment]+'</div>' +
+      '<div class="live-upcoming-title">'+esc(row.title||'(ohne Titel)')+'</div>' +
+      '<div class="live-upcoming-meta">' +
+        '<span class="mono">'+(eff==null?'–':eff)+' BPM</span>' +
+        '<span class="mono">'+(row.hr?esc(row.hr)+'% HR':'– HR')+'</span>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderUpcoming(lesson, idx){
+    var n1 = lesson.songs[idx+1], n2 = lesson.songs[idx+2];
+    if(!n1) return '<div class="live-nextup">Letzter Song dieser Lektion</div>';
+    return '<div class="live-upcoming">' +
+      upcomingCardHtml(n1, 'Danach') +
+      upcomingCardHtml(n2, 'Danach + 1') +
+    '</div>';
+  }
+
+  function renderLive(lesson){
+    if(!lesson.songs.length){
+      return '<div class="live-view"><div class="live-empty">Diese Lektion hat noch keine Songs.<br><br>' +
+        '<button class="btn btn-primary" data-act="exit-live">Zurück zur Lektion</button></div></div>';
+    }
+    var idx = clamp(VIEW.liveIndex, 0, lesson.songs.length-1);
+    VIEW.liveIndex = idx;
+    var row = lesson.songs[idx];
+    var eff = effectiveBpm(row.bpm);
+    var totalSec = parseDurationToSeconds(row.duration);
+    var segLabel = SEGMENT_LABEL[row.segment];
+
+    var progressSegs = lesson.songs.map(function(s, i){
+      var state = i < idx ? 'done' : (i===idx ? 'current' : '');
+      return '<div class="live-progress-seg '+state+'" style="width:'+(100/lesson.songs.length).toFixed(3)+'%;background:var(--'+s.segment+')"></div>';
+    }).join('');
+
+    return '<div class="live-view">' +
+      '<div class="live-topbar">' +
+        '<button class="btn btn-ghost btn-sm" data-act="exit-live">✕ Beenden</button>' +
+        '<div class="live-pos mono">'+(idx+1)+' / '+lesson.songs.length+'</div>' +
+      '</div>' +
+      '<div class="live-progress"><div class="live-progress-track">'+progressSegs+'</div></div>' +
+      '<div class="live-main">' +
+        '<span class="chip chip-'+row.segment+'">'+segLabel+'</span>' +
+        '<div>' +
+          '<div class="live-title">'+esc(row.title||'(ohne Titel)')+'</div>' +
+          (row.artist ? '<div class="live-artist">'+esc(row.artist)+'</div>' : '') +
+        '</div>' +
+        '<div class="live-stats">' +
+          '<div class="live-stat"><div class="live-stat-label">BPM</div><div class="live-stat-value">'+(eff==null?'–':eff)+'</div></div>' +
+          '<div class="live-stat"><div class="live-stat-label">HR-Ziel</div><div class="live-stat-value">'+(row.hr? esc(row.hr)+'%':'–')+'</div></div>' +
+          '<div class="live-stat timer">' +
+            '<div class="live-stat-label">Zeit</div>' +
+            '<div class="live-stat-value" id="live-timer-value">'+formatSeconds(LIVE_TIMER.elapsed)+(totalSec!=null?' / '+formatSeconds(totalSec):'')+'</div>' +
+            '<div class="live-timer-controls">' +
+              '<button class="btn btn-sm btn-primary" id="live-timer-toggle">'+(LIVE_TIMER.running?'⏸ Pause':'▶ Start')+'</button>' +
+              '<button class="btn btn-sm btn-ghost" id="live-timer-reset" aria-label="Zeit zurücksetzen">↺</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        renderUpcoming(lesson, idx) +
+      '</div>' +
+      '<div class="live-nav">' +
+        '<button class="btn btn-ghost" id="live-prev" '+(idx===0?'disabled':'')+'>← Zurück</button>' +
+        '<button class="btn btn-primary" id="live-next" '+(idx===lesson.songs.length-1?'disabled':'')+'>Weiter →</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function bindLiveEvents(lesson){
+    var root = appEl;
+    var exitBtn = root.querySelector('[data-act="exit-live"]');
+    if(exitBtn) exitBtn.addEventListener('click', exitLive);
+    if(!lesson.songs.length) return;
+
+    root.querySelector('#live-prev').addEventListener('click', function(){ goLiveIndex(lesson, VIEW.liveIndex-1); });
+    root.querySelector('#live-next').addEventListener('click', function(){ goLiveIndex(lesson, VIEW.liveIndex+1); });
+
+    var toggleBtn = root.querySelector('#live-timer-toggle');
+    toggleBtn.addEventListener('click', function(){
+      if(LIVE_TIMER.running){ stopLiveTimer(); }
+      else { startLiveTimer(lesson); }
+      toggleBtn.textContent = LIVE_TIMER.running ? '⏸ Pause' : '▶ Start';
+    });
+    root.querySelector('#live-timer-reset').addEventListener('click', function(){
+      LIVE_TIMER.elapsed = 0;
+      updateLiveTimerDisplay(lesson);
+    });
+  }
+
+  function startLiveTimer(lesson){
+    if(LIVE_TIMER.intervalId) return;
+    LIVE_TIMER.running = true;
+    LIVE_TIMER.intervalId = setInterval(function(){
+      LIVE_TIMER.elapsed++;
+      updateLiveTimerDisplay(lesson);
+    }, 1000);
+  }
+  function updateLiveTimerDisplay(lesson){
+    var row = lesson.songs[VIEW.liveIndex];
+    if(!row) return;
+    var totalSec = parseDurationToSeconds(row.duration);
+    var el = document.getElementById('live-timer-value');
+    if(!el) return;
+    el.textContent = formatSeconds(LIVE_TIMER.elapsed) + (totalSec!=null ? ' / '+formatSeconds(totalSec) : '');
+    el.classList.toggle('over', totalSec!=null && LIVE_TIMER.elapsed>=totalSec);
+  }
+
+  function updateSummaryStrip(lesson){
+    var counts = segStats(lesson);
+    var est = Math.round(lesson.songs.length * AVG_SONG_MIN);
+    var warnCount = lesson.songs.filter(function(s){
+      var eff = effectiveBpm(s.bpm);
+      return eff!=null && (s.segment==='berg'||s.segment==='flach') && classify(eff)!==s.segment;
+    }).length;
+    var tiles = appEl.querySelectorAll('.stat-tile .stat-value');
+    if(tiles.length>=5){
+      tiles[0].textContent = lesson.songs.length;
+      tiles[1].innerHTML = est+'<span style="font-size:0.9rem;color:var(--muted);"> / '+esc(lesson.durationMin)+' Min.</span>';
+      tiles[2].textContent = counts.berg;
+      tiles[3].textContent = counts.flach;
+      tiles[4].textContent = warnCount;
+      appEl.querySelector('.stat-tile.warn, .stat-tile:nth-child(5)').classList.toggle('warn', warnCount>0);
+    }
+  }
+
+  function moveRow(lesson, id, dir){
+    var idx = lesson.songs.findIndex(function(s){ return s.id===id; });
+    var newIdx = idx + dir;
+    if(idx<0 || newIdx<0 || newIdx>=lesson.songs.length) return;
+    var tmp = lesson.songs[idx];
+    lesson.songs[idx] = lesson.songs[newIdx];
+    lesson.songs[newIdx] = tmp;
+    persistDebounced(); render();
+  }
+
+  /* ============== offline export ============== */
+  function exportOfflineHtml(){
+    var html = buildFullHtml();
+    var dateStr = new Date().toISOString().slice(0,10);
+    var filename = 'indoorcycling-planer-offline-' + dateStr + '.html';
+    if(downloadsApi){
+      downloadsApi.save({filename: filename, data: html}).then(function(){
+        toast('Offline-Version gespeichert');
+      }).catch(function(err){
+        if(err && err.code==='declined') return;
+        fallbackOfflineModal(html, filename);
+      });
+    } else {
+      fallbackOfflineModal(html, filename);
+    }
+  }
+  function fallbackOfflineModal(html, filename){
+    showModal(
+      '<h3>Offline-Version</h3><p>Direkter Download ist hier nicht verfügbar. Text kopieren, in eine neue Textdatei einfügen und als <strong>'+esc(filename)+'</strong> speichern.</p>' +
+      '<textarea readonly>'+esc(html)+'</textarea>' +
+      '<div class="modal-actions"><button class="btn btn-primary" data-act="close">Fertig</button></div>',
+      function(body){
+        body.querySelector('textarea').addEventListener('click', function(e){ e.target.select(); });
+        body.querySelector('[data-act="close"]').addEventListener('click', closeModal);
+      }
+    );
+  }
+
+  /* ============== CSV export ============== */
+  function csvEscape(v){
+    var s = String(v==null?'':v);
+    if(/[",\n;]/.test(s)) s = '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function exportCsv(lesson){
+    if(!lesson) return;
+    var lines = [['Nr','Segment','BPM','HR %','Titel','Interpret','Dauer'].join(';')];
+    lesson.songs.forEach(function(s, i){
+      var eff = effectiveBpm(s.bpm);
+      lines.push([i+1, SEGMENT_LABEL[s.segment], eff==null?'':eff, s.hr||'', s.title||'', s.artist||'', s.duration||''].map(csvEscape).join(';'));
+    });
+    var csv = '﻿' + lines.join('\r\n');
+    var filename = (lesson.name || 'lektion').replace(/[^a-z0-9\-_ ]/gi,'').trim().replace(/\s+/g,'_') + '.csv';
+
+    if(downloadsApi){
+      downloadsApi.save({filename: filename, data: csv}).then(function(){
+        toast('CSV gespeichert');
+      }).catch(function(err){
+        if(err && err.code==='declined') return;
+        fallbackCsvModal(csv, filename);
+      });
+    } else {
+      fallbackCsvModal(csv, filename);
+    }
+  }
+  function fallbackCsvModal(csv, filename){
+    showModal(
+      '<h3>CSV-Export</h3><p>Direkter Download ist hier nicht verfügbar. Text kopieren und in eine Datei ('+esc(filename)+') einfügen.</p>' +
+      '<textarea readonly>'+esc(csv)+'</textarea>' +
+      '<div class="modal-actions"><button class="btn btn-primary" data-act="close">Fertig</button></div>',
+      function(body){
+        body.querySelector('textarea').addEventListener('click', function(e){ e.target.select(); });
+        body.querySelector('[data-act="close"]').addEventListener('click', closeModal);
+      }
+    );
+  }
+
+  /* ============== Spotify integration ============== */
+  var SPOTIFY_SCOPES = 'playlist-modify-public playlist-modify-private';
+  var SPOTIFY_CLIENT_ID_KEY = 'spotify_client_id_v1';
+  var SPOTIFY_TOKENS_KEY = 'spotify_tokens_v1';
+  var SPOTIFY_PKCE_KEY = 'spotify_pkce_v1';
+
+  function spotifyRedirectUri(){
+    return location.origin + location.pathname;
+  }
+  function getSpotifyClientId(){ return safeLocalStorageGet(SPOTIFY_CLIENT_ID_KEY) || ''; }
+  function setSpotifyClientId(v){ safeLocalStorageSet(SPOTIFY_CLIENT_ID_KEY, (v||'').trim()); }
+
+  function getSpotifyTokens(){
+    try{
+      var raw = safeLocalStorageGet(SPOTIFY_TOKENS_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch(e){ return null; }
+  }
+  function setSpotifyTokens(t){ safeLocalStorageSet(SPOTIFY_TOKENS_KEY, JSON.stringify(t)); }
+  function clearSpotifyTokens(){
+    try{ localStorage.removeItem(SPOTIFY_TOKENS_KEY); } catch(e){}
+  }
+  function isSpotifyConnected(){
+    var t = getSpotifyTokens();
+    return !!(t && t.refresh_token);
+  }
+
+  function randomString(len){
+    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    var arr = new Uint8Array(len);
+    (window.crypto || window.msCrypto).getRandomValues(arr);
+    var out = '';
+    for(var i=0;i<len;i++) out += chars[arr[i] % chars.length];
+    return out;
+  }
+  function base64UrlEncode(buffer){
+    var bytes = new Uint8Array(buffer);
+    var str = '';
+    for(var i=0;i<bytes.length;i++) str += String.fromCharCode(bytes[i]);
+    return btoa(str).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function sha256(plain){
+    var data = new TextEncoder().encode(plain);
+    return crypto.subtle.digest('SHA-256', data);
+  }
+
+  function startSpotifyLogin(){
+    var clientId = getSpotifyClientId();
+    if(!clientId){ toast('Zuerst die Spotify Client ID eintragen.'); return; }
+    var verifier = randomString(64);
+    var state = randomString(16);
+    sha256(verifier).then(function(hash){
+      var challenge = base64UrlEncode(hash);
+      try{ sessionStorage.setItem(SPOTIFY_PKCE_KEY, JSON.stringify({verifier:verifier, state:state})); } catch(e){}
+      var params = new URLSearchParams({
+        client_id: clientId,
+        response_type: 'code',
+        redirect_uri: spotifyRedirectUri(),
+        code_challenge_method: 'S256',
+        code_challenge: challenge,
+        scope: SPOTIFY_SCOPES,
+        state: state
+      });
+      location.href = 'https://accounts.spotify.com/authorize?' + params.toString();
+    });
+  }
+
+  function handleSpotifyRedirectCallback(){
+    var params = new URLSearchParams(location.search);
+    var code = params.get('code');
+    var state = params.get('state');
+    if(!code) return;
+    var stashRaw = null;
+    try{ stashRaw = sessionStorage.getItem(SPOTIFY_PKCE_KEY); } catch(e){}
+    var cleanUrl = location.origin + location.pathname;
+    if(!stashRaw){ history.replaceState({}, '', cleanUrl); return; }
+    var stash;
+    try{ stash = JSON.parse(stashRaw); } catch(e){ stash = null; }
+    try{ sessionStorage.removeItem(SPOTIFY_PKCE_KEY); } catch(e){}
+    if(!stash || stash.state !== state){ history.replaceState({}, '', cleanUrl); return; }
+    var clientId = getSpotifyClientId();
+    var body = new URLSearchParams({
+      grant_type: 'authorization_code',
+      code: code,
+      redirect_uri: spotifyRedirectUri(),
+      client_id: clientId,
+      code_verifier: stash.verifier
+    });
+    fetch('https://accounts.spotify.com/api/token', {
+      method: 'POST',
+      headers: {'Content-Type':'application/x-www-form-urlencoded'},
+      body: body.toString()
+    }).then(function(res){ return res.json().then(function(json){ return {ok:res.ok, json:json}; }); })
+      .then(function(r){
+        history.replaceState({}, '', cleanUrl);
+        if(!r.ok || !r.json.access_token){ toast('Spotify-Anmeldung fehlgeschlagen.'); return; }
+        setSpotifyTokens({
+          access_token: r.json.access_token,
+          refresh_token: r.json.refresh_token,
+          expires_at: Date.now() + (r.json.expires_in||3600)*1000
+        });
+        updateSpotifyUI();
+        toast('Mit Spotify verbunden.');
+      }).catch(function(){
+        history.replaceState({}, '', cleanUrl);
+        toast('Spotify-Anmeldung fehlgeschlagen.');
+      });
+  }
+
+  function refreshSpotifyToken(){
+    var t = getSpotifyTokens();
+    if(!t || !t.refresh_token) return Promise.resolve(null);
+    var body = new URLSearchParams({
+      grant_type: 'refresh_token',
+      refresh_token: t.refresh_token,
+      client_id: getSpotifyClientId()
+    });
+    return fetch('https://accounts.spotify.com/api/token', {
+      method: 'POST',
+      headers: {'Content-Type':'application/x-www-form-urlencoded'},
+      body: body.toString()
+    }).then(function(res){ return res.json().then(function(json){ return {ok:res.ok, json:json}; }); })
+      .then(function(r){
+        if(!r.ok || !r.json.access_token) return null;
+        var updated = {
+          access_token: r.json.access_token,
+          refresh_token: r.json.refresh_token || t.refresh_token,
+          expires_at: Date.now() + (r.json.expires_in||3600)*1000
+        };
+        setSpotifyTokens(updated);
+        return updated.access_token;
+      }).catch(function(){ return null; });
+  }
+
+  function getValidSpotifyAccessToken(){
+    var t = getSpotifyTokens();
+    if(!t) return Promise.resolve(null);
+    if(t.access_token && t.expires_at && t.expires_at - Date.now() > 60000) return Promise.resolve(t.access_token);
+    return refreshSpotifyToken();
+  }
+
+  function disconnectSpotify(){
+    clearSpotifyTokens();
+    updateSpotifyUI();
+    toast('Spotify-Verbindung getrennt.');
+  }
+
+  function updateSpotifyUI(){
+    var btn = document.getElementById('btn-spotify-settings');
+    if(!btn) return;
+    btn.innerHTML = isSpotifyConnected() ? '🎵 Spotify ✓' : '🎵 Spotify';
+  }
+
+  function openSpotifySettingsModal(){
+    var connected = isSpotifyConnected();
+    showModal(
+      '<h3>Spotify verbinden</h3>' +
+      '<p>Einmalig einrichten: Client ID von einer eigenen App auf developer.spotify.com eintragen, dort als Redirect URI genau die Adresse unten hinterlegen, dann verbinden.</p>' +
+      '<div class="sp-status"><span class="sync-dot '+(connected?'':'local')+'"></span><span>'+(connected?'Verbunden':'Nicht verbunden')+'</span></div>' +
+      '<div class="sp-field"><label>Redirect URI (bei Spotify eintragen)</label>' +
+        '<div class="sp-row"><input class="input mono" id="sp-redirect" readonly value="'+esc(spotifyRedirectUri())+'"></div></div>' +
+      '<div class="sp-field"><label>Client ID</label>' +
+        '<div class="sp-row"><input class="input mono" id="sp-client-id" placeholder="Client ID einfügen" value="'+esc(getSpotifyClientId())+'"></div></div>' +
+      '<div class="modal-actions">' +
+        (connected ? '<button class="btn btn-danger" data-act="sp-disconnect">Trennen</button>' : '') +
+        '<button class="btn btn-ghost" data-act="close">Schliessen</button>' +
+        '<button class="btn btn-primary" data-act="sp-connect">'+(connected?'Neu verbinden':'Mit Spotify verbinden')+'</button>' +
+      '</div>',
+      function(body){
+        body.querySelector('#sp-client-id').addEventListener('input', function(e){ setSpotifyClientId(e.target.value); });
+        body.querySelector('#sp-redirect').addEventListener('click', function(e){ e.target.select(); });
+        body.querySelector('[data-act="close"]').addEventListener('click', closeModal);
+        var disc = body.querySelector('[data-act="sp-disconnect"]');
+        if(disc) disc.addEventListener('click', function(){ disconnectSpotify(); closeModal(); });
+        body.querySelector('[data-act="sp-connect"]').addEventListener('click', function(){ startSpotifyLogin(); });
+      }
+    );
+  }
+
+  function spotifyApiFetch(path, opts, isRetry){
+    opts = opts || {};
+    return getValidSpotifyAccessToken().then(function(token){
+      if(!token) return {ok:false, status:401, json:null};
+      var headers = Object.assign({}, opts.headers||{}, {
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/json'
+      });
+      return fetch('https://api.spotify.com/v1' + path, {
+        method: opts.method || 'GET',
+        headers: headers,
+        body: opts.body
+      }).then(function(res){
+        if(res.status===401 && !isRetry){
+          return refreshSpotifyToken().then(function(){ return spotifyApiFetch(path, opts, true); });
+        }
+        return res.json().catch(function(){ return null; }).then(function(json){ return {ok:res.ok, status:res.status, json:json}; });
+      });
+    });
+  }
+
+  function findSpotifyTrackUri(row){
+    var q = 'track:' + (row.title||'').trim();
+    if(row.artist) q += ' artist:' + row.artist.trim();
+    return spotifyApiFetch('/search?' + new URLSearchParams({q:q, type:'track', limit:1}).toString())
+      .then(function(res){
+        if(!res.ok) return null;
+        var items = res.json && res.json.tracks && res.json.tracks.items;
+        return (items && items[0]) ? items[0].uri : null;
+      }).catch(function(){ return null; });
+  }
+
+  function createSpotifyPlaylistForLesson(lesson){
+    if(!isSpotifyConnected()){ openSpotifySettingsModal(); return; }
+    var songsToMatch = lesson.songs.filter(function(s){ return (s.title||'').trim(); });
+    if(!songsToMatch.length){ toast('Keine Songtitel in dieser Lektion zum Suchen.'); return; }
+
+    showModal('<h3>Playlist wird erstellt…</h3><div class="sp-progress" id="sp-progress">Suche Songs (0 / '+songsToMatch.length+')…</div>', function(){});
+
+    var uris = [];
+    var missing = [];
+    var i = 0;
+    function next(){
+      if(i >= songsToMatch.length){ finish(); return; }
+      var row = songsToMatch[i];
+      findSpotifyTrackUri(row).then(function(uri){
+        if(uri) uris.push(uri); else missing.push((row.title||'') + (row.artist? ' – '+row.artist : ''));
+        i++;
+        var prog = document.getElementById('sp-progress');
+        if(prog) prog.textContent = 'Suche Songs (' + i + ' / ' + songsToMatch.length + ')…';
+        next();
+      });
+    }
+    function finish(){
+      if(!uris.length){
+        showResultModal(null, missing, 0);
+        return;
+      }
+      spotifyApiFetch('/me').then(function(meRes){
+        if(!meRes.ok || !meRes.json || !meRes.json.id){ toast('Konnte Spotify-Konto nicht lesen.'); closeModal(); return; }
+        var userId = meRes.json.id;
+        return spotifyApiFetch('/users/' + encodeURIComponent(userId) + '/playlists', {
+          method: 'POST',
+          body: JSON.stringify({ name: lesson.name || 'Indoorcycling Lektion', description: 'Erstellt mit dem Indoorcycling Planer', 'public': false })
+        }).then(function(plRes){
+          if(!plRes.ok || !plRes.json || !plRes.json.id){ toast('Playlist konnte nicht erstellt werden.'); closeModal(); return; }
+          var playlistId = plRes.json.id;
+          var playlistUrl = plRes.json.external_urls && plRes.json.external_urls.spotify;
+          return spotifyApiFetch('/playlists/' + playlistId + '/tracks', {
+            method: 'POST',
+            body: JSON.stringify({ uris: uris })
+          }).then(function(){
+            showResultModal(playlistUrl, missing, uris.length);
+          });
+        });
+      }).catch(function(){ toast('Fehler beim Erstellen der Playlist.'); closeModal(); });
+    }
+    function showResultModal(playlistUrl, missing, addedCount){
+      var missingHtml = missing.length
+        ? '<p style="margin-bottom:4px;">Nicht gefunden (bitte manuell in Spotify ergänzen):</p><ul class="sp-missing">' +
+          missing.map(function(m){ return '<li>'+esc(m)+'</li>'; }).join('') + '</ul>'
+        : '';
+      showModal(
+        '<h3>Playlist erstellt</h3>' +
+        '<p>'+addedCount+' von '+songsToMatch.length+' Songs hinzugefügt.</p>' +
+        missingHtml +
+        '<div class="modal-actions">' +
+          (playlistUrl ? '<a class="btn btn-primary" href="'+esc(playlistUrl)+'" target="_blank" rel="noopener">In Spotify öffnen</a>' : '') +
+          '<button class="btn btn-ghost" data-act="close">Schliessen</button>' +
+        '</div>',
+        function(body){ body.querySelector('[data-act="close"]').addEventListener('click', closeModal); }
+      );
+    }
+    next();
+  }
+
+  /* ============== Cloud-Sync integration ============== */
+  // Optional, independent of the Spotify/Claude-artifact stuff above: lets this
+  // standalone file sync its lesson library across devices (e.g. MacBook <-> iPad)
+  // via a free Firestore database, addressed only by a shared "Sync-Code" — no
+  // login flow, security relies on the code being hard to guess (fine for
+  // non-sensitive lesson data). Falls back to local-only storage when not set up.
+  var CLOUD_PROJECT_KEY = 'cloud_project_id_v1';
+  var CLOUD_APIKEY_KEY = 'cloud_api_key_v1';
+  var CLOUD_CODE_KEY = 'cloud_sync_code_v1';
+  var CLOUD_POLL_MS = 15000;
+
+  function getCloudProjectId(){ return safeLocalStorageGet(CLOUD_PROJECT_KEY) || ''; }
+  function getCloudApiKey(){ return safeLocalStorageGet(CLOUD_APIKEY_KEY) || ''; }
+  function getCloudSyncCode(){ return safeLocalStorageGet(CLOUD_CODE_KEY) || ''; }
+  function setCloudProjectId(v){ safeLocalStorageSet(CLOUD_PROJECT_KEY, (v||'').trim()); }
+  function setCloudApiKey(v){ safeLocalStorageSet(CLOUD_APIKEY_KEY, (v||'').trim()); }
+  function setCloudSyncCode(v){ safeLocalStorageSet(CLOUD_CODE_KEY, (v||'').trim()); }
+  function clearCloudConfig(){
+    try{
+      localStorage.removeItem(CLOUD_PROJECT_KEY);
+      localStorage.removeItem(CLOUD_APIKEY_KEY);
+      localStorage.removeItem(CLOUD_CODE_KEY);
+    } catch(e){}
+  }
+  function isCloudConfigured(){
+    return !!(getCloudProjectId() && getCloudApiKey() && getCloudSyncCode());
+  }
+  function cloudDocUrl(){
+    return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(getCloudProjectId()) +
+      '/databases/(default)/documents/libraries/' + encodeURIComponent(getCloudSyncCode()) +
+      '?key=' + encodeURIComponent(getCloudApiKey());
+  }
+
+  function cloudFetchState(){
+    if(!isCloudConfigured()) return Promise.resolve(null);
+    return fetch(cloudDocUrl()).then(function(res){
+      if(res.status === 404) return null;
+      if(!res.ok) throw new Error('cloud fetch failed: ' + res.status);
+      return res.json();
+    }).then(function(json){
+      if(!json || !json.fields || !json.fields.json || typeof json.fields.json.stringValue !== 'string') return null;
+      try{ return JSON.parse(json.fields.json.stringValue); } catch(e){ return null; }
+    });
+  }
+
+  var cloudWarned = false;
+  function cloudPushState(){
+    if(!isCloudConfigured()) return;
+    var body = JSON.stringify({ fields: { json: { stringValue: JSON.stringify(STATE) } } });
+    fetch(cloudDocUrl(), {
+      method: 'PATCH',
+      headers: {'Content-Type':'application/json'},
+      body: body
+    }).then(function(res){
+      if(!res.ok) throw new Error('cloud push failed: ' + res.status);
+      cloudWarned = false;
+      setSyncUI('cloud');
+    }).catch(function(err){
+      console.error(err);
+      if(!cloudWarned){
+        cloudWarned = true;
+        toast('Cloud-Sync momentan nicht erreichbar – lokal trotzdem gesichert.');
+      }
+      setSyncUI('err', 'Cloud-Sync momentan nicht erreichbar');
+    });
+  }
+
+  var cloudPulling = false;
+  function maybeCloudPull(){
+    if(!isCloudConfigured()) return;
+    if(VIEW.name !== 'library' || VIEW.showNewForm) return;
+    if(cloudPulling) return;
+    cloudPulling = true;
+    cloudFetchState().then(function(remote){
+      cloudPulling = false;
+      if(!remote) return;
+      var remoteJson = JSON.stringify(remote);
+      if(remoteJson === JSON.stringify(STATE)) return;
+      STATE = remote;
+      safeLocalStorageSet('taktfahrt_state_v1', remoteJson);
+      if(VIEW.name === 'library' && !VIEW.showNewForm) render();
+    }).catch(function(err){
+      cloudPulling = false;
+      console.error(err);
+    });
+  }
+
+  function initCloudSync(){
+    if(!isCloudConfigured()) return;
+    setSyncUI('cloud');
+    maybeCloudPull();
+    setInterval(maybeCloudPull, CLOUD_POLL_MS);
+  }
+
+  function openCloudSyncModal(){
+    var connected = isCloudConfigured();
+    showModal(
+      '<h3>Geräteübergreifende Synchronisation</h3>' +
+      '<p>Einmalig ein kostenloses Firebase-Projekt (Firestore-Datenbank) anlegen, Projekt-ID und API-Key hier eintragen, dann auf jedem Gerät den exakt gleichen Sync-Code eingeben. Details stehen im README.</p>' +
+      '<div class="sp-status"><span class="sync-dot '+(connected?'':'local')+'"></span><span>'+(connected?'Eingerichtet':'Nicht eingerichtet')+'</span></div>' +
+      '<div class="sp-field"><label>Firebase Projekt-ID</label>' +
+        '<div class="sp-row"><input class="input mono" id="cs-project" placeholder="z.B. indoorcycling-ab12c" value="'+esc(getCloudProjectId())+'"></div></div>' +
+      '<div class="sp-field"><label>Firebase API-Key</label>' +
+        '<div class="sp-row"><input class="input mono" id="cs-apikey" placeholder="API-Key einfügen" value="'+esc(getCloudApiKey())+'"></div></div>' +
+      '<div class="sp-field"><label>Sync-Code (auf allen Geräten identisch)</label>' +
+        '<div class="sp-row"><input class="input mono" id="cs-code" placeholder="eigener Code" value="'+esc(getCloudSyncCode())+'">' +
+        '<button class="btn btn-ghost btn-sm" data-act="cs-generate">Erzeugen</button></div></div>' +
+      '<div class="modal-actions">' +
+        (connected ? '<button class="btn btn-danger" data-act="cs-disconnect">Trennen</button>' : '') +
+        '<button class="btn btn-ghost" data-act="close">Schliessen</button>' +
+        '<button class="btn btn-primary" data-act="cs-save">Speichern &amp; verbinden</button>' +
+      '</div>',
+      function(body){
+        body.querySelector('[data-act="close"]').addEventListener('click', closeModal);
+        body.querySelector('[data-act="cs-generate"]').addEventListener('click', function(){
+          body.querySelector('#cs-code').value = randomString(12);
+        });
+        var disc = body.querySelector('[data-act="cs-disconnect"]');
+        if(disc) disc.addEventListener('click', function(){
+          clearCloudConfig();
+          setSyncUI(capabilityMode==='artifact' ? 'artifact' : 'local');
+          closeModal();
+          toast('Cloud-Sync getrennt.');
+        });
+        body.querySelector('[data-act="cs-save"]').addEventListener('click', function(){
+          setCloudProjectId(body.querySelector('#cs-project').value);
+          setCloudApiKey(body.querySelector('#cs-apikey').value);
+          setCloudSyncCode(body.querySelector('#cs-code').value);
+          closeModal();
+          if(isCloudConfigured()){
+            toast('Cloud-Sync wird eingerichtet…');
+            initCloudSync();
+          }
+        });
+      }
+    );
+  }
+
+  /* ============== boot ============== */
+  document.getElementById('btn-offline-export').addEventListener('click', exportOfflineHtml);
+  document.getElementById('btn-spotify-settings').addEventListener('click', openSpotifySettingsModal);
+  document.getElementById('btn-cloud-sync').addEventListener('click', openCloudSyncModal);
+  handleSpotifyRedirectCallback();
+  updateSpotifyUI();
+  initCapabilities();
+  initCloudSync();
+  render();
+
+})();
+</script>
+</body>
+</html>
