@@ -419,6 +419,8 @@
 
   /* live-view timer state — ephemeral, not persisted */
   var LIVE_TIMER = { running:false, elapsed:0, intervalId:null };
+  /* live-view Spotify-Sync state — ephemeral, not persisted */
+  var LIVE_SYNC = { active:false, intervalId:null, lastUri:null };
 
   /* ============== helpers ============== */
   function uid(prefix){ return (prefix||'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
@@ -681,12 +683,18 @@
 
   function enterLive(lessonId){
     stopLiveTimer();
+    stopLiveSync();
     LIVE_TIMER.elapsed = 0;
     VIEW.name = 'live'; VIEW.lessonId = lessonId; VIEW.liveIndex = 0;
+    var lesson = findLesson(lessonId);
+    LIVE_SYNC.active = !!(lesson && isSpotifyConnected() && lesson.songs.some(function(s){ return !!s.spotifyUri; }));
+    LIVE_SYNC.lastUri = null;
     render();
+    if(LIVE_SYNC.active) startLiveSync();
   }
   function exitLive(){
     stopLiveTimer();
+    stopLiveSync();
     VIEW.name = 'editor';
     render();
   }
@@ -700,6 +708,31 @@
     LIVE_TIMER.elapsed = 0;
     VIEW.liveIndex = newIndex;
     render();
+  }
+  function startLiveSync(){
+    stopLiveSync();
+    if(!isSpotifyConnected()) return;
+    LIVE_SYNC.active = true;
+    LIVE_SYNC.lastUri = null;
+    LIVE_SYNC.intervalId = setInterval(pollLiveSync, 4000);
+    pollLiveSync();
+  }
+  function stopLiveSync(){
+    if(LIVE_SYNC.intervalId){ clearInterval(LIVE_SYNC.intervalId); LIVE_SYNC.intervalId = null; }
+    LIVE_SYNC.active = false;
+  }
+  function pollLiveSync(){
+    if(VIEW.name !== 'live'){ stopLiveSync(); return; }
+    var lesson = findLesson(VIEW.lessonId);
+    if(!lesson){ stopLiveSync(); return; }
+    spotifyApiFetch('/me/player/currently-playing').then(function(res){
+      if(!res.ok || !res.json || !res.json.item || !res.json.item.uri) return;
+      var uri = res.json.item.uri;
+      if(uri === LIVE_SYNC.lastUri) return;
+      LIVE_SYNC.lastUri = uri;
+      var idx = lesson.songs.findIndex(function(s){ return s.spotifyUri === uri; });
+      if(idx !== -1 && idx !== VIEW.liveIndex) goLiveIndex(lesson, idx);
+    }).catch(function(){});
   }
 
   function segStats(lesson){
@@ -880,6 +913,7 @@
         '<div class="editor-actions">' +
           '<button class="btn btn-ghost" data-act="csv">⭳ CSV export</button>' +
           '<button class="btn btn-ghost" data-act="spotify" '+(lesson.songs.length? '' : 'disabled')+'>🎵 Playlist erstellen</button>' +
+          '<button class="btn btn-ghost" data-act="spotify-sync" '+(lesson.songs.length? '' : 'disabled')+' title="Ordnet jeden Song seinem Spotify-Track zu – nötig für Live-Sync beim Fahren">🔄 Spotify-Zuordnung</button>' +
           '<button class="btn btn-ghost" data-act="live" '+(lesson.songs.length? '' : 'disabled')+'>▶ Lektion starten</button>' +
           '<button class="btn btn-primary" data-act="save">Speichern</button>' +
         '</div>' +
@@ -1008,6 +1042,8 @@
     root.querySelector('[data-act="csv"]').addEventListener('click', function(){ exportCsv(lesson); });
     var spBtn = root.querySelector('[data-act="spotify"]');
     if(spBtn) spBtn.addEventListener('click', function(){ if(lesson.songs.length) createSpotifyPlaylistForLesson(lesson); });
+    var spSyncBtn = root.querySelector('[data-act="spotify-sync"]');
+    if(spSyncBtn) spSyncBtn.addEventListener('click', function(){ if(lesson.songs.length) syncSpotifyMatchesForLesson(lesson); });
     var liveBtn = root.querySelector('[data-act="live"]');
     if(liveBtn) liveBtn.addEventListener('click', function(){ if(lesson.songs.length) enterLive(lesson.id); });
     root.querySelector('[data-act="delete-lesson"]').addEventListener('click', function(){
@@ -1113,6 +1149,7 @@
     return '<div class="live-view">' +
       '<div class="live-topbar">' +
         '<button class="btn btn-ghost btn-sm" data-act="exit-live">✕ Beenden</button>' +
+        (isSpotifyConnected() ? '<button class="btn btn-ghost btn-sm" id="live-sync-toggle" title="Folgt automatisch der Spotify-Wiedergabe">'+(LIVE_SYNC.active?'🎵 Sync an':'🎵 Sync aus')+'</button>' : '') +
         '<div class="live-pos mono">'+(idx+1)+' / '+lesson.songs.length+'</div>' +
       '</div>' +
       '<div class="live-progress"><div class="live-progress-track">'+progressSegs+'</div></div>' +
@@ -1151,6 +1188,12 @@
 
     root.querySelector('#live-prev').addEventListener('click', function(){ goLiveIndex(lesson, VIEW.liveIndex-1); });
     root.querySelector('#live-next').addEventListener('click', function(){ goLiveIndex(lesson, VIEW.liveIndex+1); });
+
+    var syncToggleBtn = root.querySelector('#live-sync-toggle');
+    if(syncToggleBtn) syncToggleBtn.addEventListener('click', function(){
+      if(LIVE_SYNC.active){ stopLiveSync(); } else { startLiveSync(); }
+      render();
+    });
 
     var toggleBtn = root.querySelector('#live-timer-toggle');
     toggleBtn.addEventListener('click', function(){
@@ -1278,7 +1321,7 @@
   }
 
   /* ============== Spotify integration ============== */
-  var SPOTIFY_SCOPES = 'playlist-modify-public playlist-modify-private';
+  var SPOTIFY_SCOPES = 'playlist-modify-public playlist-modify-private user-read-playback-state user-read-currently-playing';
   var SPOTIFY_CLIENT_ID_KEY = 'spotify_client_id_v1';
   var SPOTIFY_TOKENS_KEY = 'spotify_tokens_v1';
   var SPOTIFY_PKCE_KEY = 'spotify_pkce_v1';
@@ -1488,6 +1531,57 @@
       }).catch(function(){ return null; });
   }
 
+  // Matches every song in a lesson to a Spotify track URI and writes it onto
+  // the song itself (row.spotifyUri) so it can later be compared against
+  // Spotify's "currently playing" track during Live-Sync. Already-matched
+  // songs are reused as-is (no repeat search), so this is cheap to re-run.
+  function matchAllSpotifyTracks(lesson, onProgress){
+    var songsToMatch = lesson.songs.filter(function(s){ return (s.title||'').trim(); });
+    var uris = [];
+    var missing = [];
+    var i = 0;
+    return new Promise(function(resolve){
+      function next(){
+        if(i >= songsToMatch.length){ resolve({uris:uris, missing:missing, total:songsToMatch.length}); return; }
+        var row = songsToMatch[i];
+        if(row.spotifyUri){
+          uris.push(row.spotifyUri);
+          i++;
+          if(onProgress) onProgress(i, songsToMatch.length);
+          next();
+          return;
+        }
+        findSpotifyTrackUri(row).then(function(uri){
+          if(uri){ uris.push(uri); row.spotifyUri = uri; } else missing.push((row.title||'') + (row.artist? ' – '+row.artist : ''));
+          i++;
+          if(onProgress) onProgress(i, songsToMatch.length);
+          next();
+        });
+      }
+      next();
+    });
+  }
+
+  // Standalone "🔄 Spotify-Zuordnung" action: just matches/saves song↔track
+  // links, without creating a playlist. Needed once for lessons whose playlist
+  // already exists (created before this matching existed), so Live-Sync has
+  // something to compare against.
+  function syncSpotifyMatchesForLesson(lesson){
+    if(!isSpotifyConnected()){ openSpotifySettingsModal(); return; }
+    var toMatch = lesson.songs.filter(function(s){ return (s.title||'').trim(); });
+    if(!toMatch.length){ toast('Keine Songtitel in dieser Lektion zum Suchen.'); return; }
+    showModal('<h3>Spotify-Zuordnung wird aktualisiert…</h3><div class="sp-progress" id="sp-progress">Suche Songs (0 / '+toMatch.length+')…</div>', function(){});
+    matchAllSpotifyTracks(lesson, function(done, total){
+      var prog = document.getElementById('sp-progress');
+      if(prog) prog.textContent = 'Suche Songs (' + done + ' / ' + total + ')…';
+    }).then(function(result){
+      persistDebounced();
+      render();
+      closeModal();
+      toast(result.uris.length + ' von ' + result.total + ' Songs mit Spotify verknüpft – bereit für Live-Sync.');
+    });
+  }
+
   function createSpotifyPlaylistForLesson(lesson){
     if(!isSpotifyConnected()){ openSpotifySettingsModal(); return; }
     var songsToMatch = lesson.songs.filter(function(s){ return (s.title||'').trim(); });
@@ -1495,21 +1589,12 @@
 
     showModal('<h3>Playlist wird erstellt…</h3><div class="sp-progress" id="sp-progress">Suche Songs (0 / '+songsToMatch.length+')…</div>', function(){});
 
-    var uris = [];
-    var missing = [];
-    var i = 0;
-    function next(){
-      if(i >= songsToMatch.length){ finish(); return; }
-      var row = songsToMatch[i];
-      findSpotifyTrackUri(row).then(function(uri){
-        if(uri) uris.push(uri); else missing.push((row.title||'') + (row.artist? ' – '+row.artist : ''));
-        i++;
-        var prog = document.getElementById('sp-progress');
-        if(prog) prog.textContent = 'Suche Songs (' + i + ' / ' + songsToMatch.length + ')…';
-        next();
-      });
-    }
-    function finish(){
+    matchAllSpotifyTracks(lesson, function(done, total){
+      var prog = document.getElementById('sp-progress');
+      if(prog) prog.textContent = 'Suche Songs (' + done + ' / ' + total + ')…';
+    }).then(function(result){
+      persistDebounced();
+      var uris = result.uris, missing = result.missing;
       if(!uris.length){
         showResultModal(null, missing, 0);
         return;
@@ -1532,7 +1617,8 @@
           });
         });
       }).catch(function(){ toast('Fehler beim Erstellen der Playlist.'); closeModal(); });
-    }
+    });
+
     function showResultModal(playlistUrl, missing, addedCount){
       var missingHtml = missing.length
         ? '<p style="margin-bottom:4px;">Nicht gefunden (bitte manuell in Spotify ergänzen):</p><ul class="sp-missing">' +
@@ -1549,7 +1635,6 @@
         function(body){ body.querySelector('[data-act="close"]').addEventListener('click', closeModal); }
       );
     }
-    next();
   }
 
   /* ============== Cloud-Sync integration ============== */
