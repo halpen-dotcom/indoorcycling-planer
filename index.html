@@ -293,6 +293,16 @@
   .live-stat.timer .live-stat-value.over{ color:var(--danger); }
   .live-stat .live-stat-sub{ font-size:0.85rem; color:var(--muted); margin-top:2px; }
   .live-timer-controls{ display:flex; gap:8px; justify-content:center; margin-top:6px; }
+  .live-eq{ display:flex; align-items:center; gap:16px; background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:14px 24px; width:100%; max-width:420px; }
+  .live-eq-bars{ display:flex; align-items:flex-end; gap:3px; height:30px; flex:none; }
+  .live-eq-bars.paused .live-eq-bar{ animation-play-state:paused; height:20%!important; }
+  .live-eq-bar{ width:5px; border-radius:3px; background:var(--accent); animation-name:eqBounce; animation-timing-function:ease-in-out; animation-iteration-count:infinite; animation-direction:alternate; }
+  @keyframes eqBounce{ 0%{ height:18%; } 100%{ height:100%; } }
+  .live-eq-info{ flex:1; min-width:0; text-align:left; }
+  .live-eq-label{ font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+  .live-eq-track-row{ height:5px; border-radius:3px; background:var(--panel-2); margin-top:7px; overflow:hidden; }
+  .live-eq-fill{ height:100%; background:var(--accent); border-radius:3px; width:0%; transition:width 0.6s linear; }
+  .live-eq-time{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--muted); margin-top:4px; }
   .live-nextup{ color:var(--muted); font-size:0.95rem; }
   .live-nextup b{ color:var(--ink); font-weight:600; }
   .live-upcoming{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; max-width:640px; }
@@ -420,7 +430,9 @@
   /* live-view timer state — ephemeral, not persisted */
   var LIVE_TIMER = { running:false, elapsed:0, intervalId:null };
   /* live-view Spotify-Sync state — ephemeral, not persisted */
-  var LIVE_SYNC = { active:false, intervalId:null, lastUri:null };
+  var LIVE_SYNC = { active:false, intervalId:null, tickIntervalId:null, lastUri:null, durationMs:null, progressMs:0, isPlaying:false, fetchedAt:0 };
+  /* live-view Spotify-Steuerung state (App → Spotify) — ephemeral, not persisted */
+  var LIVE_CONTROL = { active:false };
 
   /* ============== helpers ============== */
   function uid(prefix){ return (prefix||'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
@@ -687,10 +699,15 @@
     LIVE_TIMER.elapsed = 0;
     VIEW.name = 'live'; VIEW.lessonId = lessonId; VIEW.liveIndex = 0;
     var lesson = findLesson(lessonId);
-    LIVE_SYNC.active = !!(lesson && isSpotifyConnected() && lesson.songs.some(function(s){ return !!s.spotifyUri; }));
+    var hasAnyUri = !!(lesson && lesson.songs.some(function(s){ return !!s.spotifyUri; }));
+    LIVE_SYNC.active = !!(lesson && isSpotifyConnected() && hasAnyUri);
     LIVE_SYNC.lastUri = null;
+    LIVE_CONTROL.active = !!(lesson && isSpotifyConnected() && hasAnyUri);
     render();
     if(LIVE_SYNC.active) startLiveSync();
+    if(LIVE_CONTROL.active && lesson && lesson.songs[0] && lesson.songs[0].spotifyUri){
+      playTrackOnSpotify(lesson.songs[0].spotifyUri).then(function(ok){ if(ok) queueNextTrackOnSpotify(lesson, 0); });
+    }
   }
   function exitLive(){
     stopLiveTimer();
@@ -702,23 +719,32 @@
     if(LIVE_TIMER.intervalId){ clearInterval(LIVE_TIMER.intervalId); LIVE_TIMER.intervalId = null; }
     LIVE_TIMER.running = false;
   }
-  function goLiveIndex(lesson, newIndex){
+  function goLiveIndex(lesson, newIndex, opts){
     if(newIndex<0 || newIndex>=lesson.songs.length) return;
     stopLiveTimer();
     LIVE_TIMER.elapsed = 0;
     VIEW.liveIndex = newIndex;
     render();
+    if(!(opts && opts.fromSync) && LIVE_CONTROL.active){
+      var row = lesson.songs[newIndex];
+      if(row && row.spotifyUri){
+        playTrackOnSpotify(row.spotifyUri).then(function(ok){ if(ok) queueNextTrackOnSpotify(lesson, newIndex); });
+      }
+    }
   }
   function startLiveSync(){
     stopLiveSync();
     if(!isSpotifyConnected()) return;
     LIVE_SYNC.active = true;
     LIVE_SYNC.lastUri = null;
+    LIVE_SYNC.durationMs = null;
     LIVE_SYNC.intervalId = setInterval(pollLiveSync, 4000);
+    LIVE_SYNC.tickIntervalId = setInterval(updateLiveProgressDisplay, 1000);
     pollLiveSync();
   }
   function stopLiveSync(){
     if(LIVE_SYNC.intervalId){ clearInterval(LIVE_SYNC.intervalId); LIVE_SYNC.intervalId = null; }
+    if(LIVE_SYNC.tickIntervalId){ clearInterval(LIVE_SYNC.tickIntervalId); LIVE_SYNC.tickIntervalId = null; }
     LIVE_SYNC.active = false;
   }
   function pollLiveSync(){
@@ -726,13 +752,41 @@
     var lesson = findLesson(VIEW.lessonId);
     if(!lesson){ stopLiveSync(); return; }
     spotifyApiFetch('/me/player/currently-playing').then(function(res){
-      if(!res.ok || !res.json || !res.json.item || !res.json.item.uri) return;
-      var uri = res.json.item.uri;
-      if(uri === LIVE_SYNC.lastUri) return;
+      if(!res.ok || !res.json || !res.json.item){
+        LIVE_SYNC.durationMs = null;
+        updateLiveProgressDisplay();
+        return;
+      }
+      var item = res.json.item;
+      LIVE_SYNC.durationMs = item.duration_ms || null;
+      LIVE_SYNC.progressMs = res.json.progress_ms || 0;
+      LIVE_SYNC.isPlaying = !!res.json.is_playing;
+      LIVE_SYNC.fetchedAt = Date.now();
+      updateLiveProgressDisplay();
+      var uri = item.uri;
+      if(!uri || uri === LIVE_SYNC.lastUri) return;
       LIVE_SYNC.lastUri = uri;
       var idx = lesson.songs.findIndex(function(s){ return s.spotifyUri === uri; });
-      if(idx !== -1 && idx !== VIEW.liveIndex) goLiveIndex(lesson, idx);
+      if(idx !== -1 && idx !== VIEW.liveIndex) goLiveIndex(lesson, idx, {fromSync:true});
     }).catch(function(){});
+  }
+  function updateLiveProgressDisplay(){
+    var fillEl = document.getElementById('live-eq-fill');
+    var timeEl = document.getElementById('live-eq-time');
+    var barsEl = document.getElementById('live-eq-bars');
+    if(!fillEl && !timeEl && !barsEl) return;
+    if(LIVE_SYNC.durationMs == null){
+      if(barsEl) barsEl.classList.add('paused');
+      return;
+    }
+    var elapsed = LIVE_SYNC.progressMs || 0;
+    if(LIVE_SYNC.isPlaying) elapsed += (Date.now() - LIVE_SYNC.fetchedAt);
+    if(elapsed > LIVE_SYNC.durationMs) elapsed = LIVE_SYNC.durationMs;
+    if(elapsed < 0) elapsed = 0;
+    var pct = LIVE_SYNC.durationMs > 0 ? (elapsed / LIVE_SYNC.durationMs * 100) : 0;
+    if(fillEl) fillEl.style.width = pct.toFixed(2) + '%';
+    if(timeEl) timeEl.textContent = formatSeconds(Math.floor(elapsed/1000)) + ' / ' + formatSeconds(Math.floor(LIVE_SYNC.durationMs/1000));
+    if(barsEl) barsEl.classList.toggle('paused', !LIVE_SYNC.isPlaying);
   }
 
   function segStats(lesson){
@@ -1149,7 +1203,8 @@
     return '<div class="live-view">' +
       '<div class="live-topbar">' +
         '<button class="btn btn-ghost btn-sm" data-act="exit-live">✕ Beenden</button>' +
-        (isSpotifyConnected() ? '<button class="btn btn-ghost btn-sm" id="live-sync-toggle" title="Folgt automatisch der Spotify-Wiedergabe">'+(LIVE_SYNC.active?'🎵 Sync an':'🎵 Sync aus')+'</button>' : '') +
+        (isSpotifyConnected() ? '<button class="btn btn-sm '+(LIVE_SYNC.active?'btn-primary':'btn-ghost')+'" id="live-sync-toggle" title="Folgt automatisch der Spotify-Wiedergabe">🎵 Sync</button>' : '') +
+        (isSpotifyConnected() ? '<button class="btn btn-sm '+(LIVE_CONTROL.active?'btn-primary':'btn-ghost')+'" id="live-control-toggle" title="Startet den jeweiligen Song automatisch auf Spotify">🎮 Steuerung</button>' : '') +
         '<div class="live-pos mono">'+(idx+1)+' / '+lesson.songs.length+'</div>' +
       '</div>' +
       '<div class="live-progress"><div class="live-progress-track">'+progressSegs+'</div></div>' +
@@ -1171,6 +1226,22 @@
             '</div>' +
           '</div>' +
         '</div>' +
+        (isSpotifyConnected() ? (
+          '<div class="live-eq">' +
+            '<div class="live-eq-bars" id="live-eq-bars">' +
+              [0,1,2,3,4].map(function(i){
+                var dur = (eff ? (60/eff) : 0.6).toFixed(3);
+                var delay = (i*0.09).toFixed(2);
+                return '<div class="live-eq-bar" style="animation-duration:'+dur+'s;animation-delay:-'+delay+'s;"></div>';
+              }).join('') +
+            '</div>' +
+            '<div class="live-eq-info">' +
+              '<div class="live-eq-label">🎵 Spotify-Verlauf</div>' +
+              '<div class="live-eq-track-row"><div class="live-eq-fill" id="live-eq-fill"></div></div>' +
+              '<div class="live-eq-time" id="live-eq-time">–:– / –:–</div>' +
+            '</div>' +
+          '</div>'
+        ) : '') +
         renderUpcoming(lesson, idx) +
       '</div>' +
       '<div class="live-nav">' +
@@ -1193,6 +1264,18 @@
     if(syncToggleBtn) syncToggleBtn.addEventListener('click', function(){
       if(LIVE_SYNC.active){ stopLiveSync(); } else { startLiveSync(); }
       render();
+    });
+
+    var controlToggleBtn = root.querySelector('#live-control-toggle');
+    if(controlToggleBtn) controlToggleBtn.addEventListener('click', function(){
+      LIVE_CONTROL.active = !LIVE_CONTROL.active;
+      render();
+      if(LIVE_CONTROL.active){
+        var row = lesson.songs[VIEW.liveIndex];
+        if(row && row.spotifyUri){
+          playTrackOnSpotify(row.spotifyUri).then(function(ok){ if(ok) queueNextTrackOnSpotify(lesson, VIEW.liveIndex); });
+        }
+      }
     });
 
     var toggleBtn = root.querySelector('#live-timer-toggle');
@@ -1321,10 +1404,11 @@
   }
 
   /* ============== Spotify integration ============== */
-  var SPOTIFY_SCOPES = 'playlist-modify-public playlist-modify-private user-read-playback-state user-read-currently-playing';
+  var SPOTIFY_SCOPES = 'playlist-modify-public playlist-modify-private user-read-playback-state user-read-currently-playing user-modify-playback-state';
   var SPOTIFY_CLIENT_ID_KEY = 'spotify_client_id_v1';
   var SPOTIFY_TOKENS_KEY = 'spotify_tokens_v1';
   var SPOTIFY_PKCE_KEY = 'spotify_pkce_v1';
+  var SPOTIFY_DEVICE_KEY = 'spotify_device_id_v1';
 
   function spotifyRedirectUri(){
     return location.origin + location.pathname;
@@ -1346,6 +1430,8 @@
     var t = getSpotifyTokens();
     return !!(t && t.refresh_token);
   }
+  function getSpotifyDeviceId(){ return safeLocalStorageGet(SPOTIFY_DEVICE_KEY) || ''; }
+  function setSpotifyDeviceId(v){ safeLocalStorageSet(SPOTIFY_DEVICE_KEY, (v||'').trim()); }
 
   function randomString(len){
     var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -1483,6 +1569,13 @@
         '<div class="sp-row"><input class="input mono" id="sp-redirect" readonly value="'+esc(spotifyRedirectUri())+'"></div></div>' +
       '<div class="sp-field"><label>Client ID</label>' +
         '<div class="sp-row"><input class="input mono" id="sp-client-id" placeholder="Client ID einfügen" value="'+esc(getSpotifyClientId())+'"></div></div>' +
+      (connected ? (
+        '<div class="sp-field"><label>Wiedergabegerät (für "App steuert Spotify")</label>' +
+          '<div class="sp-row">' +
+            '<select class="select" id="sp-device"><option value="">– wird geladen… –</option></select>' +
+            '<button class="btn btn-ghost btn-sm" data-act="sp-refresh-devices" title="Geräte aktualisieren">🔄</button>' +
+          '</div></div>'
+      ) : '') +
       '<div class="modal-actions">' +
         (connected ? '<button class="btn btn-danger" data-act="sp-disconnect">Trennen</button>' : '') +
         '<button class="btn btn-ghost" data-act="close">Schliessen</button>' +
@@ -1495,6 +1588,23 @@
         var disc = body.querySelector('[data-act="sp-disconnect"]');
         if(disc) disc.addEventListener('click', function(){ disconnectSpotify(); closeModal(); });
         body.querySelector('[data-act="sp-connect"]').addEventListener('click', function(){ startSpotifyLogin(); });
+        if(connected){
+          var deviceSelect = body.querySelector('#sp-device');
+          function loadDevices(){
+            deviceSelect.innerHTML = '<option value="">– wird geladen… –</option>';
+            fetchSpotifyDevices().then(function(devices){
+              var current = getSpotifyDeviceId();
+              deviceSelect.innerHTML = '<option value="">– automatisch (aktives Gerät) –</option>' +
+                devices.map(function(d){
+                  return '<option value="'+esc(d.id)+'" '+(d.id===current?'selected':'')+'>'+esc(d.name)+(d.is_active?' ✓ aktiv':'')+'</option>';
+                }).join('');
+            });
+          }
+          loadDevices();
+          deviceSelect.addEventListener('change', function(e){ setSpotifyDeviceId(e.target.value); });
+          var refreshBtn = body.querySelector('[data-act="sp-refresh-devices"]');
+          if(refreshBtn) refreshBtn.addEventListener('click', loadDevices);
+        }
       }
     );
   }
@@ -1529,6 +1639,35 @@
         var items = res.json && res.json.tracks && res.json.tracks.items;
         return (items && items[0]) ? items[0].uri : null;
       }).catch(function(){ return null; });
+  }
+
+  // Playback remote-control (Live-View "🎮 Steuerung"): lets the app itself start
+  // the matching Spotify track, instead of Hannes having to switch to the
+  // Spotify app and press play/skip by hand.
+  function fetchSpotifyDevices(){
+    return spotifyApiFetch('/me/player/devices').then(function(res){
+      if(!res.ok || !res.json || !res.json.devices) return [];
+      return res.json.devices;
+    }).catch(function(){ return []; });
+  }
+  function playTrackOnSpotify(uri){
+    if(!uri) return Promise.resolve(false);
+    var deviceId = getSpotifyDeviceId();
+    var path = '/me/player/play' + (deviceId ? ('?device_id='+encodeURIComponent(deviceId)) : '');
+    return spotifyApiFetch(path, { method:'PUT', body: JSON.stringify({ uris: [uri] }) }).then(function(res){
+      if(res.status === 404){ toast('Kein Spotify-Gerät erreichbar – Spotify kurz von Hand starten oder in den Spotify-Einstellungen ein Gerät wählen.'); return false; }
+      if(!res.ok){ toast('Konnte Spotify nicht starten.'); return false; }
+      return true;
+    }).catch(function(){ toast('Konnte Spotify nicht starten.'); return false; });
+  }
+  function queueNextTrackOnSpotify(lesson, idx){
+    var nextRow = lesson.songs[idx+1];
+    if(!nextRow || !nextRow.spotifyUri) return;
+    var deviceId = getSpotifyDeviceId();
+    var params = { uri: nextRow.spotifyUri };
+    if(deviceId) params.device_id = deviceId;
+    var path = '/me/player/queue?' + new URLSearchParams(params).toString();
+    spotifyApiFetch(path, { method:'POST' }).catch(function(){});
   }
 
   // Matches every song in a lesson to a Spotify track URI and writes it onto
