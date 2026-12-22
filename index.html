@@ -292,12 +292,18 @@
   .live-stat .live-stat-value{ font-family:'IBM Plex Mono', monospace; font-size:clamp(2rem,7vw,3.4rem); font-weight:600; margin-top:2px; }
   .live-stat.timer .live-stat-value.over{ color:var(--danger); }
   .live-stat .live-stat-sub{ font-size:0.85rem; color:var(--muted); margin-top:2px; }
+  .live-timer-remaining{ font-size:0.85rem; color:var(--muted); margin-top:4px; font-family:'IBM Plex Mono', monospace; }
+  .live-timer-remaining.live-synced{ color:var(--accent); }
   .live-timer-controls{ display:flex; gap:8px; justify-content:center; margin-top:6px; }
+  .live-volume{ display:flex; align-items:center; gap:8px; }
+  .live-volume-icon{ font-size:0.95rem; }
+  .live-volume-slider{ width:90px; accent-color:var(--accent); cursor:pointer; }
+  .live-volume-value{ font-size:0.78rem; color:var(--muted); min-width:2.6em; text-align:right; }
   .live-eq{ display:flex; align-items:center; gap:16px; background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:14px 24px; width:100%; max-width:420px; }
   .live-eq-bars{ display:flex; align-items:flex-end; gap:3px; height:30px; flex:none; }
   .live-eq-bars.paused .live-eq-bar{ animation-play-state:paused; height:20%!important; }
-  .live-eq-bar{ width:5px; border-radius:3px; background:var(--accent); animation-name:eqBounce; animation-timing-function:ease-in-out; animation-iteration-count:infinite; animation-direction:alternate; }
-  @keyframes eqBounce{ 0%{ height:18%; } 100%{ height:100%; } }
+  .live-eq-bar{ width:5px; border-radius:3px; background:var(--accent); animation-name:eqPulse; animation-timing-function:ease-in-out; animation-iteration-count:infinite; --eq-peak:100%; }
+  @keyframes eqPulse{ 0%{ height:18%; } 50%{ height:var(--eq-peak); } 100%{ height:18%; } }
   .live-eq-info{ flex:1; min-width:0; text-align:left; }
   .live-eq-label{ font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
   .live-eq-track-row{ height:5px; border-radius:3px; background:var(--panel-2); margin-top:7px; overflow:hidden; }
@@ -433,6 +439,8 @@
   var LIVE_SYNC = { active:false, intervalId:null, tickIntervalId:null, lastUri:null, durationMs:null, progressMs:0, isPlaying:false, fetchedAt:0 };
   /* live-view Spotify-Steuerung state (App → Spotify) — ephemeral, not persisted */
   var LIVE_CONTROL = { active:false };
+  /* live-view Lautstärke state — ephemeral, not persisted */
+  var LIVE_VOLUME = { value:null, pending:false };
 
   /* ============== helpers ============== */
   function uid(prefix){ return (prefix||'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
@@ -703,10 +711,21 @@
     LIVE_SYNC.active = !!(lesson && isSpotifyConnected() && hasAnyUri);
     LIVE_SYNC.lastUri = null;
     LIVE_CONTROL.active = !!(lesson && isSpotifyConnected() && hasAnyUri);
+    LIVE_VOLUME.value = null;
     render();
     if(LIVE_SYNC.active) startLiveSync();
     if(LIVE_CONTROL.active && lesson && lesson.songs[0] && lesson.songs[0].spotifyUri){
       playTrackOnSpotify(lesson.songs[0].spotifyUri).then(function(ok){ if(ok) queueNextTrackOnSpotify(lesson, 0); });
+    }
+    if(isSpotifyConnected()){
+      fetchCurrentSpotifyVolume().then(function(v){
+        if(v==null || VIEW.name!=='live') return;
+        LIVE_VOLUME.value = v;
+        var slider = document.getElementById('live-volume-slider');
+        var valueEl = document.getElementById('live-volume-value');
+        if(slider) slider.value = v;
+        if(valueEl) valueEl.textContent = v + '%';
+      });
     }
   }
   function exitLive(){
@@ -787,6 +806,46 @@
     if(fillEl) fillEl.style.width = pct.toFixed(2) + '%';
     if(timeEl) timeEl.textContent = formatSeconds(Math.floor(elapsed/1000)) + ' / ' + formatSeconds(Math.floor(LIVE_SYNC.durationMs/1000));
     if(barsEl) barsEl.classList.toggle('paused', !LIVE_SYNC.isPlaying);
+    var lessonForTime = findLesson(VIEW.lessonId);
+    if(lessonForTime) updateLiveTimeUI(lessonForTime);
+  }
+
+  // Liefert die aktuell anzuzeigende Zeit für den "Zeit"-Kasten oben: folgt
+  // der echten Spotify-Wiedergabeposition, sobald Live-Sync den passenden
+  // Song erkannt hat; sonst die manuelle Stoppuhr als Rückfall.
+  function liveTimeSource(lesson, idx){
+    var row = lesson.songs[idx];
+    var totalSec = parseDurationToSeconds(row.duration);
+    var liveMatch = isSpotifyConnected() && LIVE_SYNC.active && LIVE_SYNC.durationMs != null &&
+      row.spotifyUri && LIVE_SYNC.lastUri === row.spotifyUri;
+    if(liveMatch){
+      var elapsedMs = LIVE_SYNC.progressMs || 0;
+      if(LIVE_SYNC.isPlaying) elapsedMs += (Date.now() - LIVE_SYNC.fetchedAt);
+      if(elapsedMs > LIVE_SYNC.durationMs) elapsedMs = LIVE_SYNC.durationMs;
+      if(elapsedMs < 0) elapsedMs = 0;
+      return { elapsed: Math.floor(elapsedMs/1000), total: Math.floor(LIVE_SYNC.durationMs/1000), live:true };
+    }
+    return { elapsed: LIVE_TIMER.elapsed, total: totalSec, live:false };
+  }
+  function updateLiveTimeUI(lesson){
+    var idx = VIEW.liveIndex;
+    var row = lesson.songs[idx];
+    if(!row) return;
+    var info = liveTimeSource(lesson, idx);
+    var valueEl = document.getElementById('live-timer-value');
+    if(valueEl){
+      valueEl.textContent = formatSeconds(info.elapsed) + (info.total!=null ? ' / '+formatSeconds(info.total) : '');
+      valueEl.classList.toggle('over', !info.live && info.total!=null && info.elapsed>=info.total);
+    }
+    var remEl = document.getElementById('live-timer-remaining');
+    if(remEl){
+      if(info.total!=null){
+        remEl.textContent = 'noch ' + formatSeconds(Math.max(0, info.total-info.elapsed));
+        remEl.classList.toggle('live-synced', info.live);
+      } else {
+        remEl.textContent = '';
+      }
+    }
   }
 
   function segStats(lesson){
@@ -1192,8 +1251,9 @@
     VIEW.liveIndex = idx;
     var row = lesson.songs[idx];
     var eff = effectiveBpm(row.bpm);
-    var totalSec = parseDurationToSeconds(row.duration);
     var segLabel = SEGMENT_LABEL[row.segment];
+    var timeInfo = liveTimeSource(lesson, idx);
+    var eqPeaks = [100, 68, 100, 82, 58];
 
     var progressSegs = lesson.songs.map(function(s, i){
       var state = i < idx ? 'done' : (i===idx ? 'current' : '');
@@ -1205,6 +1265,13 @@
         '<button class="btn btn-ghost btn-sm" data-act="exit-live">✕ Beenden</button>' +
         (isSpotifyConnected() ? '<button class="btn btn-sm '+(LIVE_SYNC.active?'btn-primary':'btn-ghost')+'" id="live-sync-toggle" title="Folgt automatisch der Spotify-Wiedergabe">🎵 Sync</button>' : '') +
         (isSpotifyConnected() ? '<button class="btn btn-sm '+(LIVE_CONTROL.active?'btn-primary':'btn-ghost')+'" id="live-control-toggle" title="Startet den jeweiligen Song automatisch auf Spotify">🎮 Steuerung</button>' : '') +
+        (isSpotifyConnected() ? (
+          '<div class="live-volume" title="Lautstärke">' +
+            '<span class="live-volume-icon">🔊</span>' +
+            '<input type="range" min="0" max="100" value="'+(LIVE_VOLUME.value==null?70:LIVE_VOLUME.value)+'" id="live-volume-slider" class="live-volume-slider">' +
+            '<span class="live-volume-value mono" id="live-volume-value">'+(LIVE_VOLUME.value==null?'–':LIVE_VOLUME.value+'%')+'</span>' +
+          '</div>'
+        ) : '') +
         '<div class="live-pos mono">'+(idx+1)+' / '+lesson.songs.length+'</div>' +
       '</div>' +
       '<div class="live-progress"><div class="live-progress-track">'+progressSegs+'</div></div>' +
@@ -1218,12 +1285,15 @@
           '<div class="live-stat"><div class="live-stat-label">BPM</div><div class="live-stat-value">'+(eff==null?'–':eff)+'</div></div>' +
           '<div class="live-stat"><div class="live-stat-label">HR-Ziel</div><div class="live-stat-value">'+(row.hr? esc(row.hr)+'%':'–')+'</div></div>' +
           '<div class="live-stat timer">' +
-            '<div class="live-stat-label">Zeit</div>' +
-            '<div class="live-stat-value" id="live-timer-value">'+formatSeconds(LIVE_TIMER.elapsed)+(totalSec!=null?' / '+formatSeconds(totalSec):'')+'</div>' +
-            '<div class="live-timer-controls">' +
-              '<button class="btn btn-sm btn-primary" id="live-timer-toggle">'+(LIVE_TIMER.running?'⏸ Pause':'▶ Start')+'</button>' +
-              '<button class="btn btn-sm btn-ghost" id="live-timer-reset" aria-label="Zeit zurücksetzen">↺</button>' +
-            '</div>' +
+            '<div class="live-stat-label">Zeit'+(timeInfo.live?' · folgt Spotify':'')+'</div>' +
+            '<div class="live-stat-value" id="live-timer-value">'+formatSeconds(timeInfo.elapsed)+(timeInfo.total!=null?' / '+formatSeconds(timeInfo.total):'')+'</div>' +
+            (timeInfo.total!=null ? '<div class="live-timer-remaining'+(timeInfo.live?' live-synced':'')+'" id="live-timer-remaining">noch '+formatSeconds(Math.max(0, timeInfo.total-timeInfo.elapsed))+'</div>' : '') +
+            (timeInfo.live ? '' : (
+              '<div class="live-timer-controls">' +
+                '<button class="btn btn-sm btn-primary" id="live-timer-toggle">'+(LIVE_TIMER.running?'⏸ Pause':'▶ Start')+'</button>' +
+                '<button class="btn btn-sm btn-ghost" id="live-timer-reset" aria-label="Zeit zurücksetzen">↺</button>' +
+              '</div>'
+            )) +
           '</div>' +
         '</div>' +
         (isSpotifyConnected() ? (
@@ -1231,8 +1301,8 @@
             '<div class="live-eq-bars" id="live-eq-bars">' +
               [0,1,2,3,4].map(function(i){
                 var dur = (eff ? (60/eff) : 0.6).toFixed(3);
-                var delay = (i*0.09).toFixed(2);
-                return '<div class="live-eq-bar" style="animation-duration:'+dur+'s;animation-delay:-'+delay+'s;"></div>';
+                var delay = (i*0.11).toFixed(2);
+                return '<div class="live-eq-bar" style="animation-duration:'+dur+'s;animation-delay:-'+delay+'s;--eq-peak:'+eqPeaks[i]+'%;"></div>';
               }).join('') +
             '</div>' +
             '<div class="live-eq-info">' +
@@ -1279,15 +1349,29 @@
     });
 
     var toggleBtn = root.querySelector('#live-timer-toggle');
-    toggleBtn.addEventListener('click', function(){
+    if(toggleBtn) toggleBtn.addEventListener('click', function(){
       if(LIVE_TIMER.running){ stopLiveTimer(); }
       else { startLiveTimer(lesson); }
       toggleBtn.textContent = LIVE_TIMER.running ? '⏸ Pause' : '▶ Start';
     });
-    root.querySelector('#live-timer-reset').addEventListener('click', function(){
+    var resetBtn = root.querySelector('#live-timer-reset');
+    if(resetBtn) resetBtn.addEventListener('click', function(){
       LIVE_TIMER.elapsed = 0;
-      updateLiveTimerDisplay(lesson);
+      updateLiveTimeUI(lesson);
     });
+
+    var volumeSlider = root.querySelector('#live-volume-slider');
+    if(volumeSlider){
+      var volumeValueEl = root.querySelector('#live-volume-value');
+      var volumeDebounceId = null;
+      volumeSlider.addEventListener('input', function(){
+        var v = parseInt(volumeSlider.value, 10);
+        if(volumeValueEl) volumeValueEl.textContent = v + '%';
+        LIVE_VOLUME.value = v;
+        if(volumeDebounceId) clearTimeout(volumeDebounceId);
+        volumeDebounceId = setTimeout(function(){ setSpotifyVolume(v); }, 350);
+      });
+    }
   }
 
   function startLiveTimer(lesson){
@@ -1295,17 +1379,8 @@
     LIVE_TIMER.running = true;
     LIVE_TIMER.intervalId = setInterval(function(){
       LIVE_TIMER.elapsed++;
-      updateLiveTimerDisplay(lesson);
+      updateLiveTimeUI(lesson);
     }, 1000);
-  }
-  function updateLiveTimerDisplay(lesson){
-    var row = lesson.songs[VIEW.liveIndex];
-    if(!row) return;
-    var totalSec = parseDurationToSeconds(row.duration);
-    var el = document.getElementById('live-timer-value');
-    if(!el) return;
-    el.textContent = formatSeconds(LIVE_TIMER.elapsed) + (totalSec!=null ? ' / '+formatSeconds(totalSec) : '');
-    el.classList.toggle('over', totalSec!=null && LIVE_TIMER.elapsed>=totalSec);
   }
 
   function updateSummaryStrip(lesson){
@@ -1668,6 +1743,31 @@
     if(deviceId) params.device_id = deviceId;
     var path = '/me/player/queue?' + new URLSearchParams(params).toString();
     spotifyApiFetch(path, { method:'POST' }).catch(function(){});
+  }
+
+  // Lautstärke-Steuerung (Live-View): liest die aktuelle Lautstärke des
+  // gewählten Geräts und erlaubt es, sie direkt aus der App zu verändern.
+  function fetchCurrentSpotifyVolume(){
+    var deviceId = getSpotifyDeviceId();
+    return fetchSpotifyDevices().then(function(devices){
+      if(!devices.length) return null;
+      var match = (deviceId && devices.find(function(d){ return d.id===deviceId; }))
+        || devices.find(function(d){ return d.is_active; })
+        || devices[0];
+      return (match && typeof match.volume_percent === 'number') ? match.volume_percent : null;
+    });
+  }
+  function setSpotifyVolume(percent){
+    var deviceId = getSpotifyDeviceId();
+    var vol = Math.max(0, Math.min(100, Math.round(percent)));
+    var params = { volume_percent: vol };
+    if(deviceId) params.device_id = deviceId;
+    var path = '/me/player/volume?' + new URLSearchParams(params).toString();
+    return spotifyApiFetch(path, { method:'PUT' }).then(function(res){
+      if(res.status === 404){ toast('Kein Spotify-Gerät erreichbar für Lautstärke.'); return false; }
+      if(!res.ok){ toast('Konnte Lautstärke nicht ändern.'); return false; }
+      return true;
+    }).catch(function(){ return false; });
   }
 
   // Matches every song in a lesson to a Spotify track URI and writes it onto
