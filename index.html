@@ -1025,7 +1025,7 @@
         '</div>' +
         '<div class="editor-actions">' +
           '<button class="btn btn-ghost" data-act="csv">⭳ CSV export</button>' +
-          '<button class="btn btn-ghost" data-act="spotify" '+(lesson.songs.length? '' : 'disabled')+'>🎵 Playlist erstellen</button>' +
+          '<button class="btn btn-ghost" data-act="spotify" '+(lesson.songs.length? '' : 'disabled')+'>'+(lesson.spotifyPlaylistUri ? '🔁 Playlist aktualisieren' : '🎵 Playlist erstellen')+'</button>' +
           '<button class="btn btn-ghost" data-act="spotify-sync" '+(lesson.songs.length? '' : 'disabled')+' title="Ordnet jeden Song seinem Spotify-Track zu – nötig für Live-Sync beim Fahren">🔄 Spotify-Zuordnung</button>' +
           '<button class="btn btn-ghost" data-act="live" '+(lesson.songs.length? '' : 'disabled')+'>▶ Lektion starten</button>' +
           '<button class="btn btn-primary" data-act="save">Speichern</button>' +
@@ -1861,22 +1861,25 @@
     if(!isSpotifyConnected()){ openSpotifySettingsModal(); return; }
     var songsToMatch = lesson.songs.filter(function(s){ return (s.title||'').trim(); });
     if(!songsToMatch.length){ toast('Keine Songtitel in dieser Lektion zum Suchen.'); return; }
-
-    showModal('<h3>Playlist wird erstellt…</h3><div class="sp-progress" id="sp-progress">Suche Songs (0 / '+songsToMatch.length+')…</div>', function(){});
-
+    var updating = !!lesson.spotifyPlaylistUri;
+    showModal('<h3>Playlist wird '+(updating?'aktualisiert':'erstellt')+'…</h3><div class="sp-progress" id="sp-progress">Suche Songs (0 / '+songsToMatch.length+')…</div>', function(){});
     matchAllSpotifyTracks(lesson, function(done, total){
       var prog = document.getElementById('sp-progress');
       if(prog) prog.textContent = 'Suche Songs (' + done + ' / ' + total + ')…';
     }).then(function(result){
       persistDebounced();
       var uris = result.uris, missing = result.missing;
-      if(!uris.length){
-        showResultModal(null, missing, 0);
+      if(!uris.length){ showResultModal(null, missing, 0); return; }
+      if(updating){
+        var existingId = lesson.spotifyPlaylistUri.split(':').pop();
+        updatePlaylistTracks(existingId, uris).then(function(ok){
+          if(!ok){ toast('Playlist konnte nicht aktualisiert werden.'); closeModal(); return; }
+          showResultModal('https://open.spotify.com/playlist/' + existingId, missing, uris.length);
+        });
         return;
       }
       spotifyApiFetch('/me').then(function(meRes){
         if(!meRes.ok || !meRes.json || !meRes.json.id){ toast('Konnte Spotify-Konto nicht lesen.'); closeModal(); return; }
-        var userId = meRes.json.id;
         return spotifyApiFetch('/me/playlists', {
           method: 'POST',
           body: JSON.stringify({ name: lesson.name || 'Indoorcycling Lektion', description: 'Erstellt mit dem Indoorcycling Planer', 'public': false })
@@ -1897,13 +1900,10 @@
     });
 
     function showResultModal(playlistUrl, missing, addedCount){
-      var missingHtml = missing.length
-        ? '<p style="margin-bottom:4px;">Nicht gefunden (bitte manuell in Spotify ergänzen):</p><ul class="sp-missing">' +
-          missing.map(function(m){ return '<li>'+esc(m)+'</li>'; }).join('') + '</ul>'
-        : '';
+      var missingHtml = missing.length ? '<p style="margin-bottom:4px;">Nicht gefunden (bitte manuell in Spotify ergänzen):</p><ul class="sp-missing">' + missing.map(function(m){ return '<li>'+esc(m)+'</li>'; }).join('') + '</ul>' : '';
       showModal(
-        '<h3>Playlist erstellt</h3>' +
-        '<p>'+addedCount+' von '+songsToMatch.length+' Songs hinzugefügt.</p>' +
+        '<h3>Playlist '+(updating?'aktualisiert':'erstellt')+'</h3>' +
+        '<p>'+addedCount+' von '+songsToMatch.length+' Songs '+(updating?'übernommen':'hinzugefügt')+'.</p>' +
         missingHtml +
         '<div class="modal-actions">' +
           (playlistUrl ? '<a class="btn btn-primary" href="'+esc(playlistUrl)+'" target="_blank" rel="noopener">In Spotify öffnen</a>' : '') +
@@ -1912,6 +1912,32 @@
         function(body){ body.querySelector('[data-act="close"]').addEventListener('click', closeModal); }
       );
     }
+  }
+
+  // Ersetzt den kompletten Inhalt einer bereits mit dieser Lektion verknüpften
+  // Spotify-Playlist durch die aktuelle Song-Liste -- damit bleibt die Playlist
+  // automatisch synchron, wenn Hannes in der App Songs hinzufügt oder entfernt,
+  // statt dass jedes Mal eine zusätzliche, neue Playlist entsteht. Spotify
+  // erlaubt pro Aufruf max. 100 URIs, daher Aufteilung in Ersetzen (erste 100)
+  // plus Anhängen (Rest).
+  function updatePlaylistTracks(playlistId, uris){
+    var first = uris.slice(0, 100);
+    var rest = uris.slice(100);
+    return spotifyApiFetch('/playlists/' + playlistId + '/tracks', {
+      method: 'PUT',
+      body: JSON.stringify({ uris: first })
+    }).then(function(res){
+      if(!res.ok) return false;
+      if(!rest.length) return true;
+      return appendPlaylistTracks(playlistId, rest);
+    }).catch(function(){ return false; });
+  }
+  function appendPlaylistTracks(playlistId, uris){
+    if(!uris.length) return Promise.resolve(true);
+    var batch = uris.slice(0, 100);
+    return spotifyApiFetch('/playlists/' + playlistId + '/items', { method:'POST', body: JSON.stringify({ uris: batch }) })
+      .then(function(res){ if(!res.ok) return false; return appendPlaylistTracks(playlistId, uris.slice(100)); })
+      .catch(function(){ return false; });
   }
 
   /* ============== Cloud-Sync integration ============== */
