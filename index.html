@@ -715,7 +715,7 @@
     render();
     if(LIVE_SYNC.active) startLiveSync();
     if(LIVE_CONTROL.active && lesson && lesson.songs[0] && lesson.songs[0].spotifyUri){
-      playTrackOnSpotify(lesson.songs[0].spotifyUri).then(function(ok){ if(ok) queueNextTrackOnSpotify(lesson, 0); });
+      playLessonPosition(lesson, 0);
     }
     if(isSpotifyConnected()){
       fetchCurrentSpotifyVolume().then(function(v){
@@ -747,7 +747,7 @@
     if(!(opts && opts.fromSync) && LIVE_CONTROL.active){
       var row = lesson.songs[newIndex];
       if(row && row.spotifyUri){
-        playTrackOnSpotify(row.spotifyUri).then(function(ok){ if(ok) queueNextTrackOnSpotify(lesson, newIndex); });
+        playLessonPosition(lesson, newIndex);
       }
     }
   }
@@ -1742,7 +1742,43 @@
     var params = { uri: nextRow.spotifyUri };
     if(deviceId) params.device_id = deviceId;
     var path = '/me/player/queue?' + new URLSearchParams(params).toString();
-    spotifyApiFetch(path, { method:'POST' }).catch(function(){});
+    spotifyApiFetch(path, { method:'POST' }).catch(function(){ toast('Konnte nächsten Song nicht in Spotify vormerken – bitte Reihenfolge in Spotify prüfen.'); });
+  }
+
+  // Position des Songs an Index idx innerhalb der echten, gespeicherten Spotify-
+  // Playlist: zählt nur Songs mit spotifyUri, weil nicht gefundene Songs beim
+  // Playlist-Erstellen übersprungen wurden und daher gar nicht in der Playlist
+  // auftauchen -- ohne das würde die Position ab dem ersten fehlenden Song
+  // verrutschen.
+  function playlistPositionFor(lesson, idx){
+    var pos = 0;
+    for(var i=0; i<idx; i++){ if(lesson.songs[i] && lesson.songs[i].spotifyUri) pos++; }
+    return pos;
+  }
+
+  // Startet die Wiedergabe ab Song idx dieser Lektion. Hat die Lektion eine
+  // echte, gespeicherte Spotify-Playlist (via "Playlist erstellen"), wird
+  // diese als Kontext abgespielt (context_uri + offset) -- Spotify kennt dann
+  // selber die komplette geplante Reihenfolge und spielt sie nativ weiter,
+  // statt dass die App nach jedem Song manuell einen einzelnen nächsten Track
+  // in die Warteschlange hängen muss. Genau das konnte bisher scheitern oder
+  // alte/fremde Einträge in der Spotify-Warteschlange stehen lassen, wodurch
+  // die Reihenfolge durcheinandergeriet. Ohne verknüpfte Playlist (ältere
+  // Lektionen) fällt es auf das bisherige Verhalten zurück.
+  function playLessonPosition(lesson, idx){
+    var row = lesson.songs[idx];
+    if(!row || !row.spotifyUri) return Promise.resolve(false);
+    if(lesson.spotifyPlaylistUri){
+      var deviceId = getSpotifyDeviceId();
+      var path = '/me/player/play' + (deviceId ? ('?device_id='+encodeURIComponent(deviceId)) : '');
+      var body = { context_uri: lesson.spotifyPlaylistUri, offset: { position: playlistPositionFor(lesson, idx) } };
+      return spotifyApiFetch(path, { method:'PUT', body: JSON.stringify(body) }).then(function(res){
+        if(res.status === 404){ toast('Kein Spotify-Gerät erreichbar – Spotify kurz von Hand starten oder in den Spotify-Einstellungen ein Gerät wählen.'); return false; }
+        if(!res.ok){ toast('Konnte Spotify nicht starten.'); return false; }
+        return true;
+      }).catch(function(){ toast('Konnte Spotify nicht starten.'); return false; });
+    }
+    return playTrackOnSpotify(row.spotifyUri).then(function(ok){ if(ok) queueNextTrackOnSpotify(lesson, idx); return ok; });
   }
 
   // Lautstärke-Steuerung (Live-View): liest die aktuelle Lautstärke des
@@ -1852,6 +1888,8 @@
             method: 'POST',
             body: JSON.stringify({ uris: uris })
           }).then(function(){
+            lesson.spotifyPlaylistUri = 'spotify:playlist:' + playlistId;
+            persistDebounced();
             showResultModal(playlistUrl, missing, uris.length);
           });
         });
